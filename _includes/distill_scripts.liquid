@@ -276,8 +276,13 @@
 
 {% if site.search_enabled %}
   <!-- Search -->
-  <script type="module" src="{{ '/assets/js/search/ninja-keys.min.js' | relative_url | bust_file_cache }}"></script>
-  <ninja-keys hideBreadcrumbs noAutoLoadMdIcons placeholder="{{ site.data[site.active_lang].strings.search.placeholder }}">
+  <!-- the ninja-keys module is imported on first use by search-setup.js -->
+  <ninja-keys
+    hideBreadcrumbs
+    noAutoLoadMdIcons
+    data-module="{{ '/assets/js/search/ninja-keys.min.js' | relative_url | bust_file_cache }}"
+    placeholder="{{ site.data[site.active_lang].strings.search.placeholder }}"
+  >
     {% comment %} modal footer and its components were extracted from assets/js/search/ninja-footer.min.js {% endcomment %}
     <div class="modal-footer" slot="footer">
       <span class="help">

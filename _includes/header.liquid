@@ -133,19 +133,26 @@
               {% else %}
                 {% assign other_language = site.languages.first %}
               {% endif %}
+              {%- comment -%} accessible name of the target language, in that language {%- endcomment -%}
+              {%- if site.active_lang == site.default_lang -%}{%- assign target_lang = other_language -%}{%- else -%}{%- assign target_lang = site.default_lang -%}{%- endif -%}
+              {%- case target_lang -%}
+                {%- when 'es-mx' -%}{%- assign target_lang_name = 'Español' -%}
+                {%- when 'en-gb' -%}{%- assign target_lang_name = 'English' -%}
+                {%- else -%}{%- assign target_lang_name = target_lang -%}
+              {%- endcase -%}
               <li class="nav-item active">
                 {% if site.active_lang == site.default_lang %}
-                  <a class="nav-link" {% static_href -%} href="{{ site.baseurl }}/{{ other_language }}{{ page.url }}" {%- endstatic_href %}>
+                  <a class="nav-link" hreflang="{{ target_lang }}" lang="{{ target_lang }}" title="{{ target_lang_name }}" {% static_href -%} href="{{ site.baseurl }}/{{ other_language }}{{ page.url }}" {%- endstatic_href %}>
                     {% if site.country_flag %}
-                      <span class="fi fi-{{ other_language | split: "-" | last }}"></span>
+                      <span class="fi fi-{{ other_language | split: "-" | last }}" aria-hidden="true"></span><span class="sr-only">{{ target_lang_name }}</span>
                     {% else %}
                       {{ other_language | upcase }}
                     {%- endif -%}
                   </a>
                 {% else %}
-                  <a class="nav-link" {% static_href -%} href="{{ site.baseurl }}{{ page.url }}" {%- endstatic_href %}>
+                  <a class="nav-link" hreflang="{{ target_lang }}" lang="{{ target_lang }}" title="{{ target_lang_name }}" {% static_href -%} href="{{ site.baseurl }}{{ page.url }}" {%- endstatic_href %}>
                     {% if site.country_flag %}
-                      <span class="fi fi-{{ site.default_lang | split: "-" | last }}"></span>
+                      <span class="fi fi-{{ site.default_lang | split: "-" | last }}" aria-hidden="true"></span><span class="sr-only">{{ target_lang_name }}</span>
                     {% else %}
                       {{ site.default_lang | upcase }}
                     {%- endif -%}

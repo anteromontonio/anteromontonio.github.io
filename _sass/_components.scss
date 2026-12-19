@@ -274,6 +274,7 @@ kbd.search-shortcut {
 
   a {
     display: block;
+    padding: 0.1875rem 0; // 24px touch target (WCAG 2.5.8)
     color: inherit;
 
     &:hover {
@@ -361,4 +362,10 @@ kbd.search-shortcut {
 
 #navbar {
   view-transition-name: site-nav;
+}
+
+footer.sticky-bottom a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
