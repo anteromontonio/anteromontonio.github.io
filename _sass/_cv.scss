@@ -78,6 +78,9 @@ table.institution {
   line-height: 1.125rem;
   padding: 0 0.4rem;
   vertical-align: top !important;
+  // same blue and text colour as the talk / venue badges (light: #2b6c93 under cream, 5:1)
+  background-color: var(--blue) !important;
+  color: var(--global-card-bg-color) !important;
 }
 
 // The date column's table fills the column, so the badge is centred in the same
