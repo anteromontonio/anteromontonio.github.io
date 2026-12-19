@@ -40,18 +40,18 @@
       <!-- Location and date -->
       <div class="periodical">
         {% if talk.location %}
-          <i class="fa-solid fa-location-dot"></i>
+          {% include icon.liquid name="location-dot" %}
           {% if talk.venue %}
             {{ site.data[site.active_lang]strings.venues[talk.venue] | append: ', ' }}
           {% endif %}
           {{ site.data[site.active_lang]strings.locations[talk.location]  }}.
           {% comment %} {{ talk.location }}. {% endcomment %}
         {% elsif talk.conference contains 'online' %}
-          <i class="fa-solid fa-location-dot"></i>
+          {% include icon.liquid name="location-dot" %}
           Online.
         {% endif %}
         {% if talk.date %}
-          <i class="fa-regular fa-calendar"></i>
+          {% include icon.liquid name="calendar" %}
           {{ talk.date | date: '%e. %b %Y' }}.
         {% endif %}
       </div>

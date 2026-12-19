@@ -22,7 +22,7 @@
         </a>
       {% elsif site.enable_navbar_social %}
         <!-- Social Icons -->
-        <div class="navbar-brand social">{% social_links %}</div>
+        <div class="navbar-brand social">{% include social_links.liquid %}</div>
       {% endif %}
       <!-- Navbar Toggle -->
       <button
@@ -120,8 +120,8 @@
           {% if site.search_enabled %}
             <!-- Search -->
             <li class="nav-item">
-              <button id="search-toggle" title="Search" onclick="openSearchModal()">
-                <span class="nav-link">ctrl k <i class="ti ti-search"></i></span>
+              <button id="search-toggle" title="Search" aria-label="Search" onclick="openSearchModal()">
+                <span class="nav-link"><kbd class="search-shortcut">Ctrl K</kbd> {% include icon.liquid name="search" %}</span>
               </button>
             </li>
           {% endif %}
@@ -206,10 +206,10 @@
           {% if site.enable_darkmode %}
             <!-- Toogle theme mode -->
             <li class="toggle-container">
-              <button id="light-toggle" title="Change theme">
-                <i class="ti ti-sun-moon" id="light-toggle-system"></i>
-                <i class="ti ti-moon-filled" id="light-toggle-dark"></i>
-                <i class="ti ti-sun-filled" id="light-toggle-light"></i>
+              <button id="light-toggle" title="Change theme" aria-label="Change theme">
+                <span id="light-toggle-system">{% include icon.liquid name="sun-moon" %}</span>
+                <span id="light-toggle-dark">{% include icon.liquid name="moon" %}</span>
+                <span id="light-toggle-light">{% include icon.liquid name="sun" %}</span>
               </button>
             </li>
           {% endif %}
@@ -217,7 +217,7 @@
       </div>
     </div>
   </nav>
-  {% if site.enable_progressbar %}
+  {% if site.enable_progressbar and page.layout == 'post' %}
     <!-- Scrolling Progress Bar -->
     <progress id="progress" value="0">
       <div class="progress-container">

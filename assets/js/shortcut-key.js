@@ -1,11 +1,9 @@
-// Check if the user is on a Mac and update the shortcut key for search accordingly
+// Show the platform's search shortcut: ⌘K on Apple devices, Ctrl K elsewhere.
 document.addEventListener("readystatechange", () => {
   if (document.readyState === "interactive") {
-    let isMac = navigator.platform.toUpperCase().indexOf("MAC") >= 0;
-    let shortcutKeyElement = document.querySelector("#search-toggle .nav-link");
-    if (shortcutKeyElement && isMac) {
-      // use the unicode for command key
-      shortcutKeyElement.innerHTML = '&#x2318; k <i class="ti ti-search"></i>';
-    }
+    const platform = navigator.userAgentData?.platform || navigator.platform || "";
+    const isApple = /mac|iphone|ipad|ipod/i.test(platform);
+    const kbd = document.querySelector("#search-toggle .search-shortcut");
+    if (kbd && isApple) kbd.textContent = "\u2318K";
   }
 });

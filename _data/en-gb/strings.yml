@@ -6,6 +6,8 @@ archive:
   lang_suffix: in this language
 bibliography:
   abstract: Abs
+  citations: citations
+  citation: citation
   awarded: Awarded
   blog: Blog
   book_prefix: In

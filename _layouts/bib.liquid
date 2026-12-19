@@ -139,14 +139,18 @@
         </span>
       {% endif %}
       {% if entry.annotation %}
-        <i
-          class="fa-solid fa-circle-info ml-1"
+        <span
+          class="ml-1"
+          role="button"
+          tabindex="0"
+          aria-label="Note"
           data-toggle="popover"
           data-placement="top"
           data-html="true"
           data-content="{{ entry.annotation | escape }}"
         >
-        </i>
+          {%- include icon.liquid name="circle-info" -%}
+        </span>
       {% endif %}
     </div>
 
@@ -347,10 +351,16 @@
                 {% endfor %}
               {% endif %}
 
-              <img
-                src="https://img.shields.io/badge/scholar-{{ citation_count }}-4285F4?logo=googlescholar&style=plastic&label=Citations"
-                alt="{{ citation_count }} Google Scholar citations"
-              >
+              {% comment %} local badge: the count is known at build time (_data/citations.yml), no shields.io request {% endcomment %}
+              <span class="citation-badge" title="Google Scholar">
+                {%- include icon.liquid name="google-scholar" %}
+                {{ citation_count }}
+                {% if citation_count == 1 -%}
+                  {{ site.data[site.active_lang].strings.bibliography.citation }}
+                {%- else -%}
+                  {{ site.data[site.active_lang].strings.bibliography.citations }}
+                {%- endif -%}
+              </span>
             </a>
             {% comment %} In the style of google_scholar_crawler (https://github.com/jiaye-wu/GH-ScholarBot) {% endcomment %}
             {% comment %}

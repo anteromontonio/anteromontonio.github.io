@@ -1,0 +1,11 @@
+{%- comment -%}
+  Inline SVG icon from _includes/icons/<name>.svg (Tabler Icons, MIT / Simple Icons, CC0).
+  `name` may be a plain name ("search") or a Font Awesome-style class string ("fa-solid fa-cube"),
+  so icon names stored in _data (e.g. the CV) keep working.
+{%- endcomment -%}
+{%- assign icon_name = include.name | split: ' ' | last -%}
+{%- assign icon_prefix = icon_name | slice: 0, 3 -%}
+{%- if icon_prefix == 'fa-' or icon_prefix == 'ti-' or icon_prefix == 'ai-' -%}
+  {%- assign icon_name = icon_name | slice: 3, 100 -%}
+{%- endif -%}
+{%- include icons/{{ icon_name }}.svg -%}

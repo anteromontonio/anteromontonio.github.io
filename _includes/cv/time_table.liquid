@@ -17,7 +17,7 @@
                   <tr>
                     <td>
                       <p class="location">
-                        <i class="fa-solid fa-location-dot iconlocation"></i>
+                        <span class="iconlocation">{% include icon.liquid name="location-dot" %}</span>
                         {{ content.location }}
                       </p>
                     </td>
@@ -37,7 +37,7 @@
                 {% if content.institution %}
                   <tr>
                     <td style="vertical-align: top; text-align: center" class="institution">
-                      <i class="fa-solid fa-building-columns iconinstitution"></i>
+                      <span class="iconinstitution">{% include icon.liquid name="building-columns" %}</span>
                     </td>
                     <td class="institution">{{ content.institution }}</td>
                   </tr>
@@ -45,7 +45,7 @@
                 {% if content.department %}
                   <tr>
                     <td style="vertical-align: top; text-align: center" class="department">
-                      <i class="fa-regular fa-label icondepartment"></i>
+                      <span class="icondepartment">{% include icon.liquid name="label" %}</span>
                     </td>
                     <td class="department">{{ content.department }}</td>
                   </tr>

@@ -5,13 +5,8 @@
   crossorigin="anonymous"
 ></script>
 
-<!-- Bootsrap & MDB scripts -->
-<script src="{{ '/assets/js/bootstrap.bundle.min.js' | relative_url }}"></script>
-<script
-  src="{{ site.third_party_libraries.mdb.url.js }}"
-  integrity="{{ site.third_party_libraries.mdb.integrity.js }}"
-  crossorigin="anonymous"
-></script>
+<!-- Bootstrap scripts -->
+<script src="{{ '/assets/js/bootstrap.bundle.min.js' | relative_url | bust_file_cache }}"></script>
 
 {% if site.enable_masonry %}
   <!-- Masonry & imagesLoaded -->
@@ -192,23 +187,39 @@
 {% endif %}
 
 {% if site.enable_math %}
-  <!-- MathJax -->
-  <script
-    defer
-    type="text/javascript"
-    id="MathJax-script"
-    src="{{ site.third_party_libraries.mathjax.url.js }}"
-    integrity="{{ site.third_party_libraries.mathjax.integrity.js }}"
-    crossorigin="anonymous"
-  ></script>
   {% unless page.pseudocode %}
+    <!-- MathJax: only downloaded when the page actually contains TeX (outside code blocks) -->
     <script src="{{ '/assets/js/mathjax-setup.js' | relative_url | bust_file_cache }}"></script>
+    <script>
+      (function () {
+        var root = document.querySelector('[role="main"]') || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode: function (n) {
+            return n.parentElement.closest("pre, code, script, style, kbd") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+          },
+        });
+        var text = "";
+        while (walker.nextNode()) text += walker.currentNode.nodeValue;
+        if (!/\$\$|\\\(|\\\[|\\begin\{|\$[^\s$][^$]*?\$/.test(text)) return;
+        var s = document.createElement("script");
+        s.id = "MathJax-script";
+        s.async = true;
+        s.crossOrigin = "anonymous";
+        s.integrity = "{{ site.third_party_libraries.mathjax.integrity.js }}";
+        s.src = "{{ site.third_party_libraries.mathjax.url.js }}";
+        document.head.appendChild(s);
+      })();
+    </script>
+  {% else %}
+    <!-- MathJax -->
     <script
       defer
-      src="{{ site.third_party_libraries.polyfill.url.js }}"
+      type="text/javascript"
+      id="MathJax-script"
+      src="{{ site.third_party_libraries.mathjax.url.js }}"
+      integrity="{{ site.third_party_libraries.mathjax.integrity.js }}"
       crossorigin="anonymous"
     ></script>
-  {% else %}
     <script src="{{ '/assets/js/pseudocode-setup.js' | relative_url | bust_file_cache }}"></script>
     <script
       type="text/javascript"
@@ -244,8 +255,8 @@
   <script async defer src="https://openpanel.dev/op1.js"></script>
 {% endif %}
 
-{% if site.enable_progressbar %}
-  <!-- Scrolling Progress Bar -->
+{% if site.enable_progressbar and page.layout == 'post' %}
+  <!-- Scrolling Progress Bar (long-form posts only) -->
   <script defer src="{{ '/assets/js/progress-bar.js' | relative_url | bust_file_cache }}" type="text/javascript"></script>
 {% endif %}
 

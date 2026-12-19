@@ -30,20 +30,20 @@ layout: default
     {% if page.started or page.finished or page.stars %}
       <p class="post-meta">
         {% if page.started %}
-          <i class="fa-solid fa-play fa-sm" style="color: var(--global-tip-block) !important"></i> <em>{{ page.started }}</em>
+          <span style="color: var(--global-tip-block) !important">{% include icon.liquid name="play" %}</span> <em>{{ page.started }}</em>
         {% endif %}
         {% if page.finished %}
           {% if page.started %}
             &nbsp;&middot;&nbsp;
           {% endif %}
-          <i class="fa-solid fa-stop fa-sm" style="color: #e56565 !important"></i> <em>{{ page.finished }}</em>
+          <span style="color: #e56565 !important">{% include icon.liquid name="stop" %}</span> <em>{{ page.finished }}</em>
         {% endif %}
         {% if page.stars %}
           {% if page.started or page.finished %}
             &nbsp;&middot;&nbsp;
           {% endif %}
           {% if page.goodreads_review %}
-            <a target="_blank" href="https://www.goodreads.com/review/show/{{ page.goodreads_review }}"><i class="fa-brands fa-goodreads-g"></i>
+            <a target="_blank" href="https://www.goodreads.com/review/show/{{ page.goodreads_review }}">{% include icon.liquid name="goodreads-g" %}
           {% endif %}
           {% assign full_stars = page.stars | floor %}
           {% assign half_star = page.stars | minus: full_stars %}
@@ -52,11 +52,11 @@ layout: default
             {% assign empty_stars = empty_stars | minus: 1 %}
           {% endif %}
           {% for i in (1..full_stars) -%}
-            <i class="fa-solid fa-star fa-sm"></i>
+            {% include icon.liquid name="star-filled" %}
           {%- endfor -%}
-          {%- if half_star > 0 %}<i class="fa-solid fa-star-half-stroke fa-sm"></i>{% endif -%}
+          {%- if half_star > 0 %}{% include icon.liquid name="star-half-stroke" %}{% endif -%}
           {%- for i in (1..empty_stars) -%}
-            <i class="fa-regular fa-star fa-sm"></i>
+            {% include icon.liquid name="star" %}
           {%- endfor -%}
           {% if page.goodreads_review %}
             </a>
@@ -67,21 +67,21 @@ layout: default
             &nbsp;&middot;&nbsp;
           {% endif %}
           <a target="_blank" href="{{ page.buy_link }}"
-            ><i class="fa-solid fa-cart-shopping"></i>
+            >{% include icon.liquid name="cart-shopping" %}
             {% assign is_amazon_link = page.buy_link | slice: 0, 19 %}
             {% if is_amazon_link == 'https://www.amazon.' %}
-              <i class="fa-brands fa-amazon"></i>
+              {% include icon.liquid name="amazon" %}
             {% endif %}
           </a>
         {% endif %}
       </p>
     {% endif %}
     <p class="post-tags">
-      <a href="{{ year | prepend: '/books/' | relative_url }}"> <i class="fa-solid fa-calendar fa-sm"></i> {{ year }}</a>
+      <a href="{{ year | prepend: '/books/' | relative_url }}"> {% include icon.liquid name="calendar" %} {{ year }}</a>
       {% if tags != '' %}
         &nbsp;&middot;&nbsp;
         {% for tag in page.tags %}
-          <a href="{{ tag | slugify | prepend: '/books/tag/' | relative_url }}"> <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}</a>
+          <a href="{{ tag | slugify | prepend: '/books/tag/' | relative_url }}"> {% include icon.liquid name="hashtag" %} {{ tag }}</a>
           {% unless forloop.last %}
             &nbsp;
           {% endunless %}
@@ -91,7 +91,7 @@ layout: default
       {% if categories != '' %}
         &nbsp;&middot;&nbsp;
         {% for category in page.categories %}
-          <a href="{{ category | slugify | prepend: '/books/category/' | relative_url }}"> <i class="fa-solid fa-tag fa-sm"></i> {{ category }}</a>
+          <a href="{{ category | slugify | prepend: '/books/category/' | relative_url }}"> {% include icon.liquid name="tag" %} {{ category }}</a>
           {% unless forloop.last %}
             &nbsp;
           {% endunless %}

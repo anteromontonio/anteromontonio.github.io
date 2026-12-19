@@ -339,26 +339,12 @@ ul.task-list input[type="checkbox"] {
         // margin: 0.5rem;
       }
 
-      svg {
-        width: 1.7rem;
-        height: 1.7rem;
-        margin-bottom: 0.5rem;
-
-        image {
-          width: 1.7rem;
-          height: 1.7rem;
-        }
-      }
-
-      i::before {
-        color: var(--global-text-color);
-        transition-property: all 0.2s ease-in-out;
-      }
+      color: var(--global-text-color);
+      margin-right: 0.35rem;
+      transition: color 0.2s ease;
 
       &:hover {
-        i::before {
-          color: var(--global-theme-color);
-        }
+        color: var(--global-theme-color);
       }
     }
   }
@@ -431,28 +417,13 @@ ul.task-list input[type="checkbox"] {
         margin-bottom: 1rem;
       }
 
-      svg {
-        width: 3.5rem;
-        height: 4rem;
-        margin-bottom: 0.5rem;
-
-        image {
-          width: 3.5rem;
-          height: 3.5rem;
-        }
-      }
-
-      i::before {
-        color: var(--global-text-color);
-        transition-property: all 0.2s ease-in-out;
-      }
+      color: var(--global-text-color);
+      margin: 0 0.4rem;
+      transition: color 0.2s ease;
 
       &:hover {
         text-decoration: none;
-
-        i::before {
-          color: var(--global-theme-color);
-        }
+        color: var(--global-theme-color);
       }
     }
   }

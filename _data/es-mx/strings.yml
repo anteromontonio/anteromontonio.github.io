@@ -5,7 +5,9 @@ archive:
   year_suffix: de este año
   lang_suffix: en este idioma
 bibliography:
-  abstract: Resúmen
+  abstract: Resumen
+  citations: citas
+  citation: cita
   awarded: Premiado
   blog: Blog
   book_prefix: en

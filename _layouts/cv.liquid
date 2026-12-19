@@ -20,7 +20,7 @@ layout: default
               rel="noopener noreferrer"
               class="float-right"
             >
-              <i class="fa-solid fa-file-pdf"></i>
+              {% include icon.liquid name="file-pdf" %}
             </a>
           {% endif %}
         {% endcomment %}
@@ -38,7 +38,7 @@ layout: default
               class="btncv btn-md z-depth-0"
               role="button"
               target="_blank"
-              ><i class="fa-solid fa-file-pdf"></i> {{ file | split: '_' | slice: 1 }} ({{ site.active_lang }})
+              >{% include icon.liquid name="file-pdf" %} {{ file | split: '_' | slice: 1 }} ({{ site.active_lang }})
             </a>
           {% endfor %}
         </div>
@@ -94,7 +94,7 @@ layout: default
             rel="noopener noreferrer"
             class="float-right"
           >
-            <i class="fa-solid fa-file-pdf"></i>
+            {% include icon.liquid name="file-pdf" %}
           </a>
         {% endif %}
       </h1>

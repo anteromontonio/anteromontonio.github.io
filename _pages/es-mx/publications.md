@@ -19,7 +19,7 @@ nav_order: 2
 
 {% assign total_preprints = preprints_count | plus: hidden_preprints %}
 
-Si no tienes acceso a alguna de ellas, no dudes en [escribirme un correo](mailto:antonio.montero@fmf.uni-lj.si). Alternativamente, los preprints en mi [página de autor en arXiv](https://arxiv.org/a/montero_a_1.html) son muy cercanos a la versión publicada. De lo contrario, no dudes en pedirle a tu bandada de cuervos favorita por ellas :wink:.
+Si no tienes acceso a alguna de ellas, no dudes en [escribirme un correo](mailto:antonio.montero@fmf.uni-lj.si). Alternativamente, los preprints en mi [página de autor en arXiv](https://arxiv.org/a/montero_a_1.html) son muy cercanos a la versión publicada. De lo contrario, no dudes en pedirle a tu bandada de cuervos favorita por ellas 😉.
 
 Numeritos:
 
