@@ -117,7 +117,8 @@ figcaption {
 article p a:not(.btn):not(.btncv):not(.footnote):not(.reversefootnote),
 .post-content li a:not(.btn):not(.footnote):not(.reversefootnote),
 .post-content td a,
-.news td a {
+.news td a,
+.cv .card-text a:not(.btncv) {
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;

@@ -27,15 +27,15 @@
   color: "var(--red)"
 
 "B.Sc.":
-  color: "#979A9B"
+  color: "var(--gray)"
   url: "http://bibliotecavirtual.dgb.umich.mx:8083/xmlui/handle/DGB_UMICH/11935"
 
 "M.Sc.":
-  color: "#979A9B"
+  color: "var(--gray)"
   url: "http://132.248.9.195/ptd2015/septiembre/0735016/Index.html}"
 
 "Ph.D.":
-  color: "#979A9B"
+  color: "var(--gray)"
   url: "http://132.248.9.195/ptd2019/agosto/0794572/Index.html"
 
 "Outreach":

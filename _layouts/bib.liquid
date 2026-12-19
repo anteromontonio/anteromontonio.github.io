@@ -330,8 +330,7 @@
           {% if site.enable_publication_badges.google_scholar and entry_has_google_scholar_badge %}
             <a
               href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user={{ site.data.socials.scholar_userid }}&citation_for_view={{ site.data.socials.scholar_userid }}:{{ entry.google_scholar_id }}"
-              aria-label="Google Scholar link"
-              role="button"
+              class="scholar-badge-link"
             >
               {% assign citation_count = 0 %}
               {% assign scholar_id_key = site.scholar_userid | append: ':' | append: entry.google_scholar_id %}
@@ -351,15 +350,16 @@
                 {% endfor %}
               {% endif %}
 
-              {% comment %} local badge: the count is known at build time (_data/citations.yml), no shields.io request {% endcomment %}
-              <span class="citation-badge" title="Google Scholar">
-                {%- include icon.liquid name="google-scholar" %}
-                {{ citation_count }}
-                {% if citation_count == 1 -%}
-                  {{ site.data[site.active_lang].strings.bibliography.citation }}
-                {%- else -%}
-                  {{ site.data[site.active_lang].strings.bibliography.citations }}
-                {%- endif -%}
+              {% comment %}
+                Google Scholar badge in the style of the shields.io one it replaces, drawn
+                locally: the count is known at build time (_data/citations.yml).
+              {% endcomment %}
+              <span class="scholar-badge" title="Google Scholar">
+                <span class="scholar-badge-label">
+                  {%- include icon.liquid name="google-scholar" -%}
+                  {{- site.data[site.active_lang].strings.bibliography.citations | capitalize -}}
+                </span>
+                <span class="scholar-badge-count">{{ citation_count }}</span>
               </span>
             </a>
             {% comment %} In the style of google_scholar_crawler (https://github.com/jiaye-wu/GH-ScholarBot) {% endcomment %}

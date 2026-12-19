@@ -119,8 +119,14 @@
           {% endfor %}
           {% if site.search_enabled %}
             <!-- Search -->
-            <li class="nav-item">
-              <button id="search-toggle" title="Search" aria-label="Search" onclick="openSearchModal()">
+            <li class="nav-item nav-item-search">
+              <button
+                id="search-toggle"
+                title="Search"
+                aria-label="Search (Ctrl K)"
+                aria-keyshortcuts="Control+K Meta+K"
+                onclick="openSearchModal()"
+              >
                 <span class="nav-link"><kbd class="search-shortcut">Ctrl K</kbd> {% include icon.liquid name="search" %}</span>
               </button>
             </li>

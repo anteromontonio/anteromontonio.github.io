@@ -61,12 +61,14 @@ svg.icon {
   border-radius: var(--radius);
 }
 
-// Buttons: quiet outline pills in sentence case ------------------------------
+// Buttons: quiet outlined rectangles in sentence case -------------------------
+// Same corner radius as the venue / talk badges (Bootstrap .rounded, 0.25rem),
+// so a button's left edge lines up with the text column above it.
 
 .btn {
   font-weight: 500;
   letter-spacing: 0.01em;
-  border-radius: 999px;
+  border-radius: 0.25rem;
   transition:
     color 0.15s ease,
     border-color 0.15s ease,
@@ -130,48 +132,149 @@ kbd.search-shortcut {
   gap: 0.4rem;
 }
 
+// The search and theme buttons are shorter than the nav links' row; centre them in
+// their <li> so their icons sit on the same line as the link text.
+.navbar-nav .nav-item-search,
+.navbar-nav .toggle-container {
+  display: flex;
+  align-items: center;
+}
+
 #light-toggle {
   display: inline-flex;
   align-items: center;
   padding: 0.5rem;
   font-size: 1.1rem;
   line-height: 1;
+
+  // the icon spans are display:block (_themes.scss); a block-level svg has no
+  // baseline gap under it, so the icon centres on the nav links
+  svg.icon {
+    display: block;
+  }
 }
 
-// Publication citation count (rendered at build time) -------------------------
+// Google Scholar citation count ----------------------------------------------
+// Same look as the shields.io "plastic" badge it replaces (grey label with the
+// Scholar logo, blue count, glossy gradient), drawn locally: the count is known
+// at build time (_data/citations.yml), so no image request per paper.
+// Count blue is Google's #1a73e8 (4.5:1 under white) instead of #4285f4 (3.6:1).
 
-.citation-badge {
-  display: inline-flex !important;
-  align-items: center;
-  gap: 0.3rem;
-  font-size: 0.75rem;
-  line-height: 1.5;
-  color: var(--global-text-color-light) !important;
-  border: 1px solid var(--global-divider-color);
-  border-radius: 999px;
-  padding: 0.05rem 0.6rem !important;
+// (the first selector outranks _base.scss's ".publications ... .badges span" rule)
+.publications ol.bibliography li .badges .scholar-badge,
+.scholar-badge {
+  display: inline-flex;
+  vertical-align: middle;
+  height: 18px;
+  padding: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  font: 11px/18px Verdana, Geneva, "DejaVu Sans", sans-serif;
+  letter-spacing: 0;
+  color: #fff;
+  text-decoration: none;
+  text-shadow: 0 1px 0 rgb(1 1 1 / 30%);
+  white-space: nowrap;
+
+  > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 100%;
+    padding: 0 5px;
+    color: inherit;
+    background-image: linear-gradient(
+      rgb(255 255 255 / 70%),
+      rgb(170 170 170 / 10%) 10%,
+      rgb(0 0 0 / 30%) 90%,
+      rgb(0 0 0 / 50%)
+    );
+  }
+
+  > .scholar-badge-label {
+    background-color: #555;
+  }
+
+  > .scholar-badge-count {
+    background-color: #1a73e8;
+  }
+
+  svg.icon {
+    width: 14px;
+    height: 14px;
+    color: #4285f4;
+  }
+
+  &:hover,
+  > span:hover {
+    text-decoration: none;
+  }
 }
 
-// Venue / talk-type badges: Inter is wider than the old Roboto Light, so let long
-// abbreviations ("J. Combin. Theory Ser. A") wrap instead of overflowing the column.
-// Text uses the page background colour: cream on the dark light-theme badges,
-// near-black on the brighter dark-theme badges (AA in both).
+a.scholar-badge-link:hover .scholar-badge {
+  filter: brightness(1.12);
+}
+
+// Venue / talk-type badges ---------------------------------------------------
+// One line and 18px tall (like the original Roboto badges) wherever the column is
+// wide enough (lg and up); the badge's centre sits on the centre of the title's
+// first line (1.6rem line box) next to it. Narrow columns let long venues wrap.
+
+.publications ol.bibliography li .abbr abbr.badge,
 .abbr abbr.badge {
+  display: block;
+  margin-top: calc((1.6rem - 1.125rem) / 2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+  font-size: 0.66rem; // the widest label ("J. Combin. Theory Ser. A") fits the lg column with ~4px to spare
+  line-height: 1.125rem;
+  letter-spacing: -0.01em;
+  padding: 0 0.25rem;
   color: var(--global-card-bg-color) !important;
 
-  a {
+  // the venue link fills the badge, so the whole badge is the click/touch target
+  > a {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
     color: inherit !important;
   }
 }
 
-.publications ol.bibliography li .abbr abbr.badge,
-.abbr abbr.badge {
-  white-space: normal;
-  font-weight: 500;
-  font-size: 0.7rem;
-  line-height: 1.3;
-  letter-spacing: 0;
-  padding: 0.2rem 0.35rem;
+@media (max-width: 991.98px) {
+  .publications ol.bibliography li .abbr abbr.badge,
+  .abbr abbr.badge {
+    white-space: normal;
+    overflow-wrap: anywhere; // a single long word ("Combinatorica") in a narrow column
+    hyphens: auto;
+    line-height: 1.3;
+    padding: 0.35rem 0.25rem; // >= 24px tall: touch-target minimum (WCAG 2.5.8)
+
+    > a {
+      margin: -0.35rem -0.25rem;
+      padding: 0.35rem 0.25rem;
+    }
+  }
+}
+
+// Dark theme: white text on deeper badge colours. The talk-type and venue colours
+// come from _data/talkTypes.yml / venues.yml as var(--blue|--green|--red); here those
+// are redefined for the badge column only (the page-wide palette is untouched).
+// All three are >= 4.6:1 under white and ~3.5:1 against the dark card background.
+html[data-theme="dark"] .abbr {
+  --blue: #407a9e;
+  --green: #3a8074;
+  --red: #ba544d;
+  --gray: #6e7173; // thesis badges (venues.yml); light theme uses $nlf-gray, 5.9:1 under cream
+}
+
+// same selector prefix as _base.scss's background rule and the colour rule above, so these win
+html[data-theme="dark"] .publications ol.bibliography li .abbr abbr.badge,
+html[data-theme="dark"] .abbr abbr.badge {
+  background-color: var(--blue);
+  color: #fff !important;
 }
 
 // Publication and talk entries: quieter buttons, clear title / authors / venue hierarchy
@@ -188,12 +291,6 @@ kbd.search-shortcut {
   .links a.btn {
     border-color: var(--border-strong);
   }
-}
-
-// Long lists (publications, talks): skip rendering year groups that are off-screen.
-.publications ol.bibliography ~ ol.bibliography {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 600px;
 }
 
 // Homepage --------------------------------------------------------------------
@@ -226,7 +323,7 @@ kbd.search-shortcut {
     gap: 0.4rem;
     padding: 0.3rem 0.8rem;
     border: 1px solid var(--border-strong);
-    border-radius: 999px;
+    border-radius: 0.25rem;
     color: var(--global-text-color);
     font-size: 0.875rem;
     font-weight: 500;

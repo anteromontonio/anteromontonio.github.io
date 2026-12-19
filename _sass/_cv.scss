@@ -20,8 +20,8 @@ a.btncv {
   align-items: center;
   gap: 0.4rem;
   color: var(--global-text-color) !important;
-  border: 1px solid var(--global-divider-color) !important;
-  border-radius: 999px;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 0.25rem;
   padding: 0.3rem 0.9rem;
   text-decoration: none;
   font-weight: 500;
@@ -47,18 +47,18 @@ p.location {
   white-space: nowrap;
 }
 
-i.iconlocation {
+.iconlocation {
   color: var(--global-theme-color);
   font-size: 0.8rem;
 }
 
-i.iconinstitution {
+.iconinstitution {
   color: var(--global-theme-color);
   font-size: 0.95rem;
   margin-right: 0.3rem;
 }
 
-i.icondepartment {
+.icondepartment {
   color: var(--global-theme-color);
   font-size: 0.8rem;
   margin-right: 0.3rem;
@@ -66,6 +66,76 @@ i.icondepartment {
 
 table.institution {
   margin-bottom: 1rem;
+}
+
+// Year badges in the CV time table: one width for all of them (the widest label,
+// "2024 - AHORA", fits), so they line up in a column; aligned to the top of the
+// cell so the badge's centre sits on the first line of the entry title next to it.
+.cv .list-group-item .table-cv .badge {
+  display: inline-block;
+  width: 6.5rem;
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+  padding: 0 0.4rem;
+  vertical-align: top !important;
+}
+
+// The date column's table fills the column, so the badge is centred in the same
+// place on every row; long locations ("Ciudad de México, México") wrap instead of
+// widening the cell and running into the title column.
+// Wide screens (lg+): the date column is only ~83px of content, so trim its side
+// padding to fit the 6.5rem badge, centred. Below lg the column is too narrow for
+// it (33-70px), so the date line stacks above the entry, left-aligned with the title.
+.cv .cv-date {
+  .table-cv {
+    width: 100%;
+  }
+
+  p.location {
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
+
+@media (min-width: 992px) {
+  .cv .cv-date {
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .cv .cv-date,
+  .cv .cv-date + div {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .cv .cv-date {
+    text-align: left !important; // the column also has Bootstrap's .text-center (!important)
+    margin-bottom: 0.5rem;
+    padding-left: calc(15px + 0.25rem); // the title's .ml-1
+
+    .table-cv {
+      width: auto;
+    }
+
+    p.location {
+      white-space: nowrap;
+      margin-bottom: 0;
+    }
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .cv .cv-date {
+    padding-left: calc(15px + 1.5rem); // the title's .ml-md-4
+  }
+}
+
+html[data-theme="dark"] .cv .list-group-item .table-cv .badge {
+  background-color: #407a9e !important; // 4.7:1 under white (was light grey on #529cca, 2:1)
+  color: #fff !important;
 }
 
 td.department {
