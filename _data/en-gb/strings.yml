@@ -120,6 +120,7 @@ months:
     november: Nov
     december: Dec
 news: News
+all_news: All news
 newsletter:
   back: Back
   error: "Oops! Something went wrong, please try again."

@@ -1,0 +1,41 @@
+{%- comment -%}
+  Resolve one entry of _data/socials.yml (include.key, include.value) into
+  `url`, `icon` and `label` for the caller (Jekyll includes share the caller's scope).
+  Only the networks used on this site are mapped; add a `when` branch for a new one.
+{%- endcomment -%}
+{%- assign url = '' -%}
+{%- case include.key -%}
+  {%- when 'email' -%}
+    {%- capture url -%}mailto:{{ include.value | encode_email }}{%- endcapture -%}
+    {%- assign icon = 'envelope' -%}{%- assign label = 'Email' -%}
+  {%- when 'scholar_userid' -%}
+    {%- assign url = 'https://scholar.google.com/citations?user=' | append: include.value -%}
+    {%- assign icon = 'google-scholar' -%}{%- assign label = 'Google Scholar' -%}
+  {%- when 'orcid_id' -%}
+    {%- assign url = 'https://orcid.org/' | append: include.value -%}
+    {%- assign icon = 'orcid' -%}{%- assign label = 'ORCID' -%}
+  {%- when 'arxiv_id' -%}
+    {%- assign url = 'https://arxiv.org/a/' | append: include.value | append: '.html' -%}
+    {%- assign icon = 'arxiv' -%}{%- assign label = 'arXiv' -%}
+  {%- when 'github_username' -%}
+    {%- assign url = 'https://github.com/' | append: include.value -%}
+    {%- assign icon = 'github' -%}{%- assign label = 'GitHub' -%}
+  {%- when 'instagram_id' -%}
+    {%- assign url = 'https://instagram.com/' | append: include.value -%}
+    {%- assign icon = 'instagram' -%}{%- assign label = 'Instagram' -%}
+  {%- when 'facebook_id' -%}
+    {%- assign url = 'https://facebook.com/' | append: include.value -%}
+    {%- assign icon = 'facebook' -%}{%- assign label = 'Facebook' -%}
+  {%- when 'discord_id' -%}
+    {%- assign url = 'https://discord.com/users/' | append: include.value -%}
+    {%- assign icon = 'discord' -%}{%- assign label = 'Discord' -%}
+  {%- when 'x_username' -%}
+    {%- assign url = 'https://x.com/' | append: include.value -%}
+    {%- assign icon = 'x-twitter' -%}{%- assign label = 'X' -%}
+  {%- when 'youtube_id' -%}
+    {%- assign url = 'https://youtube.com/@' | append: include.value -%}
+    {%- assign icon = 'youtube' -%}{%- assign label = 'YouTube' -%}
+  {%- when 'rss_icon' -%}
+    {%- if include.value -%}{%- assign url = '/feed.xml' | relative_url -%}{%- endif -%}
+    {%- assign icon = 'square-rss' -%}{%- assign label = 'RSS feed' -%}
+{%- endcase -%}

@@ -487,9 +487,10 @@ footer.fixed-bottom {
 
 footer.sticky-bottom {
   border-top: 1px solid var(--global-divider-color);
-  padding-top: 40px;
-  padding-bottom: 40px;
-  font-size: 0.9rem;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  font-size: 0.8rem;
+  color: var(--global-text-color-light);
 
   .container {
     text-align: center;
@@ -757,7 +758,7 @@ h2.bibliography {
           color: var(--global-card-bg-color) !important;
 
           a {
-            color: white;
+            color: inherit;
 
             &:hover {
               text-decoration: none;
@@ -935,15 +936,6 @@ code {
   font-size: 0.875em;
   white-space: normal;
   word-wrap: break-word;
-}
-
-// Transitioning Themes
-html.transition,
-html.transition *,
-html.transition *:before,
-html.transition *:after {
-  transition: all 750ms !important;
-  transition-delay: 0 !important;
 }
 
 // Extra Markdown style (post Customization)

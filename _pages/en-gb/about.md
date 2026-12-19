@@ -3,7 +3,19 @@ page_id: about
 layout: about
 title: About
 permalink: /
-subtitle: "Groups, as men, will be known by their actions."
+subtitle: "Groups, as men, will be known by their actions." # shown as the epigraph
+role: Mathematician · Assistant professor, University of Ljubljana
+
+quick_links: # labelled links under the name (see _includes/quick_links.liquid)
+  - label: CV (PDF)
+    icon: file-pdf
+    url: /assets/pdf/montero_CV_EN.pdf
+  - social: email
+  - social: scholar_userid
+    label: Scholar
+  - social: orcid_id
+  - social: arxiv_id
+  - social: github_username
 
 profile:
   align: right
@@ -12,26 +24,26 @@ profile:
   image_height: 983
   image_alt: "Antonio Montero giving a talk, holding a paper model of a stellated polyhedron in front of a slide titled Regular stellated polyhedra"
   image_circular: false # crops the image to make it circular
-  more_info: >
-    <div class='card hoverable mt-2 p-2 '>
-     <p><a href='https://www.fmf.uni-lj.si/en/' target='_blank'> Faculty of Mathematics and Physics</a> </p>
-     <p><a href='https://www.uni-lj.si/en/university' target='_blank'>University of Ljubljana </a></p>
-     <a href='https://maps.app.goo.gl/nD85HpPG4VYQbUmZ8' target='_blank'>Jadranska 19, 1000 Ljubljana,
-     Slovenia</a>
-     </div>
-     <div class='card hoverable mt-2 p-2'>
-     <p><a href='https://www.pef.uni-lj.si/en/home-page/' target='_blank'>Faculty of Education</a></p>
-     <p><a href='https://www.uni-lj.si/en/university' target='_blank'>University of Ljubljana </a></p>
-     <a href='https://maps.app.goo.gl/xHv3fG4MfRnqsx9o8' target='_blank'>Kardeljeva ploščad 16, 1000 Ljubljana, 
-     Slovenija</a>
-     </div>
+  affiliations: # address block under the photo
+    - name: Faculty of Mathematics and Physics
+      url: https://www.fmf.uni-lj.si/en/
+      institution: University of Ljubljana
+      institution_url: https://www.uni-lj.si/en/university
+      address: Jadranska 19, 1000 Ljubljana, Slovenia
+      map: https://maps.app.goo.gl/nD85HpPG4VYQbUmZ8
+    - name: Faculty of Education
+      url: https://www.pef.uni-lj.si/en/home-page/
+      institution: University of Ljubljana
+      institution_url: https://www.uni-lj.si/en/university
+      address: Kardeljeva ploščad 16, 1000 Ljubljana, Slovenia
+      map: https://maps.app.goo.gl/xHv3fG4MfRnqsx9o8
 news: true # includes a list of news items
 selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
 
 announcements:
   enabled: true # includes a list of news items
-  scrollable: true # adds a vertical scroll bar if there are more than 3 news itemsYo
+  scrollable: false # adds a vertical scroll bar if there are more than 3 news items
   limit: 5 # leave blank to include all the news in the `_news` folder
 
 

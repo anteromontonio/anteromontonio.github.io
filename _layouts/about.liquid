@@ -2,7 +2,7 @@
 layout: default
 ---
 <div class="post">
-  <header class="post-header">
+  <header class="post-header home-header">
     <h1 class="post-title">
       {% if site.title == 'blank' %}
         <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
@@ -11,7 +11,15 @@ layout: default
         {{ site.title }}
       {% endif %}
     </h1>
-    <p class="desc">{{ page.subtitle }}</p>
+    {% if page.role %}
+      <p class="home-role">{{ page.role }}</p>
+    {% endif %}
+    {% if page.quick_links %}
+      {% include quick_links.liquid %}
+    {% endif %}
+    {% if page.subtitle %}
+      <p class="epigraph">{{ page.subtitle }}</p>
+    {% endif %}
   </header>
 
   <article>
@@ -31,6 +39,17 @@ layout: default
             width=page.profile.image_width height=page.profile.image_height cache_bust=true
           %}
         {% endif %}
+        {% if page.profile.affiliations %}
+          <div class="affiliations">
+            {% for aff in page.profile.affiliations %}
+              <address>
+                <a class="affiliation-name" href="{{ aff.url }}">{{ aff.name }}</a>
+                <a href="{{ aff.institution_url }}">{{ aff.institution }}</a>
+                <a class="affiliation-map" href="{{ aff.map }}">{{ aff.address }}</a>
+              </address>
+            {% endfor %}
+          </div>
+        {% endif %}
         {% if page.profile.more_info %}
           <div class="more-info">{{ page.profile.more_info }}</div>
         {% endif %}
@@ -46,6 +65,9 @@ layout: default
           <a href="{{ '/news/' | relative_url }}" style="color: inherit">{{ site.data[site.active_lang].strings.news }}</a>
         </h2>
         {% include news.liquid limit=true %}
+        <p class="more-link">
+          <a href="{{ '/news/' | relative_url }}">{{ site.data[site.active_lang].strings.all_news }} →</a>
+        </p>
       {% endif %}
 
       <!-- Latest posts -->

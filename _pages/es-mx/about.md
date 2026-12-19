@@ -3,7 +3,20 @@ page_id: about
 layout: about
 title: Acerca de
 permalink: /
-subtitle: "A los grupos, como a las personas, se les reconoce por sus acciones"
+subtitle: "A los grupos, como a las personas, se les reconoce por sus acciones." # se muestra como epígrafe
+role: Matemático · Profesor asistente, Universidad de Ljubljana
+
+quick_links: # enlaces bajo el nombre (ver _includes/quick_links.liquid)
+  - label: CV (PDF)
+    icon: file-pdf
+    url: /assets/pdf/montero_CV_ES.pdf
+  - social: email
+    label: Correo
+  - social: scholar_userid
+    label: Scholar
+  - social: orcid_id
+  - social: arxiv_id
+  - social: github_username
 
 profile:
   align: right
@@ -12,19 +25,19 @@ profile:
   image_height: 983
   image_alt: "Antonio Montero dando una plática, sosteniendo un modelo de papel de un poliedro estrellado frente a una diapositiva titulada Regular stellated polyhedra"
   image_circular: false # crops the image to make it circular
-  more_info: >
-    <div class='card hoverable mt-2 p-2 '>
-     <p><a href='https://www.fmf.uni-lj.si/en/' target='_blank'> Facultad de matemáticas y física</a> </p>
-     <p><a href='https://www.uni-lj.si/en/university' target='_blank'>Universidad de Ljubljana </a></p>
-     <a href='https://maps.app.goo.gl/nD85HpPG4VYQbUmZ8' target='_blank'>Jadranska 19, 1000 Ljubljana,
-     Eslovenia</a>
-     </div>
-     <div class='card hoverable mt-2 p-2'>
-     <p><a href='https://www.pef.uni-lj.si/en/home-page/' target='_blank'>Facultad de Educación</a></p>
-     <p><a href='https://www.uni-lj.si/en/university' target='_blank'>Universidad de Ljubljana </a></p>
-     <a href='https://maps.app.goo.gl/xHv3fG4MfRnqsx9o8' target='_blank'>Kardeljeva ploščad 16, 1000 Ljubljana, 
-     Eslovenia</a>
-     </div>
+  affiliations: # bloque de direcciones bajo la foto
+    - name: Facultad de Matemáticas y Física
+      url: https://www.fmf.uni-lj.si/en/
+      institution: Universidad de Ljubljana
+      institution_url: https://www.uni-lj.si/en/university
+      address: Jadranska 19, 1000 Ljubljana, Eslovenia
+      map: https://maps.app.goo.gl/nD85HpPG4VYQbUmZ8
+    - name: Facultad de Educación
+      url: https://www.pef.uni-lj.si/en/home-page/
+      institution: Universidad de Ljubljana
+      institution_url: https://www.uni-lj.si/en/university
+      address: Kardeljeva ploščad 16, 1000 Ljubljana, Eslovenia
+      map: https://maps.app.goo.gl/xHv3fG4MfRnqsx9o8
 
 news: false # includes a list of news items
 latest_posts: false # includes a list of the newest posts

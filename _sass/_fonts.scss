@@ -74,3 +74,56 @@ pre,
 samp {
   font-family: var(--font-mono);
 }
+
+/*******************************************************************************
+ * Reading typography
+ ******************************************************************************/
+
+body {
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance; // no single-word last lines in headings
+}
+
+p,
+li,
+dd,
+blockquote,
+figcaption {
+  text-wrap: pretty; // avoids orphans in paragraphs (ignored where unsupported)
+}
+
+// Long-form posts: keep prose at a comfortable measure; figures, tables and code stay full width.
+.post article.post-content {
+  > p,
+  > ul,
+  > ol,
+  > dl,
+  > blockquote,
+  > h2,
+  > h3,
+  > h4,
+  > h5 {
+    max-width: 70ch;
+  }
+}
+
+// Links in running text are underlined, so they are not told apart by colour alone (WCAG 1.4.1).
+article p a:not(.btn):not(.btncv):not(.footnote):not(.reversefootnote),
+.post-content li a:not(.btn):not(.footnote):not(.reversefootnote),
+.post-content td a,
+.news td a {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}

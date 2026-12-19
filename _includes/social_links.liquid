@@ -1,47 +1,12 @@
 {%- comment -%}
   Social/profile links from _data/socials.yml, rendered with inline SVG icons
   (replaces the jekyll-socials social_links tag, which needed three icon fonts).
-  Only the networks used on this site are mapped; add a `when` branch for a new one.
+  URLs, icons and labels come from _includes/social_url.liquid.
 {%- endcomment -%}
 {%- for social in site.data.socials -%}
   {%- assign key = social[0] -%}
   {%- assign value = social[1] -%}
-  {%- assign url = '' -%}
-  {%- case key -%}
-    {%- when 'email' -%}
-      {%- capture url -%}mailto:{{ value | encode_email }}{%- endcapture -%}
-      {%- assign icon = 'envelope' -%}{%- assign label = 'Email' -%}
-    {%- when 'scholar_userid' -%}
-      {%- assign url = 'https://scholar.google.com/citations?user=' | append: value -%}
-      {%- assign icon = 'google-scholar' -%}{%- assign label = 'Google Scholar' -%}
-    {%- when 'orcid_id' -%}
-      {%- assign url = 'https://orcid.org/' | append: value -%}
-      {%- assign icon = 'orcid' -%}{%- assign label = 'ORCID' -%}
-    {%- when 'arxiv_id' -%}
-      {%- assign url = 'https://arxiv.org/a/' | append: value | append: '.html' -%}
-      {%- assign icon = 'arxiv' -%}{%- assign label = 'arXiv' -%}
-    {%- when 'github_username' -%}
-      {%- assign url = 'https://github.com/' | append: value -%}
-      {%- assign icon = 'github' -%}{%- assign label = 'GitHub' -%}
-    {%- when 'instagram_id' -%}
-      {%- assign url = 'https://instagram.com/' | append: value -%}
-      {%- assign icon = 'instagram' -%}{%- assign label = 'Instagram' -%}
-    {%- when 'facebook_id' -%}
-      {%- assign url = 'https://facebook.com/' | append: value -%}
-      {%- assign icon = 'facebook' -%}{%- assign label = 'Facebook' -%}
-    {%- when 'discord_id' -%}
-      {%- assign url = 'https://discord.com/users/' | append: value -%}
-      {%- assign icon = 'discord' -%}{%- assign label = 'Discord' -%}
-    {%- when 'x_username' -%}
-      {%- assign url = 'https://x.com/' | append: value -%}
-      {%- assign icon = 'x-twitter' -%}{%- assign label = 'X' -%}
-    {%- when 'youtube_id' -%}
-      {%- assign url = 'https://youtube.com/@' | append: value -%}
-      {%- assign icon = 'youtube' -%}{%- assign label = 'YouTube' -%}
-    {%- when 'rss_icon' -%}
-      {%- if value -%}{%- assign url = '/feed.xml' | relative_url -%}{%- endif -%}
-      {%- assign icon = 'square-rss' -%}{%- assign label = 'RSS feed' -%}
-  {%- endcase -%}
+  {%- include social_url.liquid key=key value=value -%}
   {%- if url != '' -%}
     <a href="{{ url }}" title="{{ label }}" aria-label="{{ label }}">{% include icon.liquid name=icon %}</a>
   {%- endif -%}

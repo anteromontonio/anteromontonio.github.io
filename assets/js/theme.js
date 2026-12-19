@@ -3,12 +3,13 @@
 // Toggle through light, dark, and system theme settings.
 let toggleThemeSetting = () => {
   let themeSetting = determineThemeSetting();
-  if (themeSetting == "system") {
-    setThemeSetting("light");
-  } else if (themeSetting == "light") {
-    setThemeSetting("dark");
+  let next = themeSetting == "system" ? "light" : themeSetting == "light" ? "dark" : "system";
+  // Cross-fade the whole page once (View Transitions) instead of animating every element;
+  // instant switch where unsupported or when the user prefers reduced motion.
+  if (document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.startViewTransition(() => setThemeSetting(next));
   } else {
-    setThemeSetting("system");
+    setThemeSetting(next);
   }
 };
 
@@ -25,7 +26,6 @@ let setThemeSetting = (themeSetting) => {
 let applyTheme = () => {
   let theme = determineComputedTheme();
 
-  transTheme();
   setHighlight(theme);
   setGiscusTheme(theme);
   setSearchTheme(theme);
@@ -247,13 +247,6 @@ let setSearchTheme = (theme) => {
   } else {
     ninjaKeys.classList.remove("dark");
   }
-};
-
-let transTheme = () => {
-  document.documentElement.classList.add("transition");
-  window.setTimeout(() => {
-    document.documentElement.classList.remove("transition");
-  }, 500);
 };
 
 // Determine the expected state of the theme toggle, which can be "dark", "light", or

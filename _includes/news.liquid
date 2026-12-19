@@ -2,11 +2,7 @@
   {% if site.news != blank %}
     {% assign news_size = site.news | size %}
     <div
-      class="table-responsive"
-      style="width: auto;"
-      {% if include.limit and page.announcements.scrollable and news_size > 3 %}
-        style="max-height: 60vw"
-      {% endif %}
+      class="table-responsive{% if include.limit and page.announcements.scrollable and news_size > 3 %} news-scrollable{% endif %}"
     >
       <table class="table table-sm table-borderless">
         {% assign news = site.news | sort: 'date' | reverse %}
@@ -17,7 +13,7 @@
         {% endif %}
         {% for item in news limit: news_limit %}
           <tr>
-            <th scope="row" style="width: 20%">{% include date_format.liquid format='short' date=item.date %}</th>
+            <th scope="row"><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{% include date_format.liquid format='short' date=item.date %}</time></th>
             <td>
               {% if item.inline %}
                 {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}

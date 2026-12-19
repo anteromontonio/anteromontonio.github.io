@@ -120,6 +120,7 @@ months:
     november: Nov
     december: Dic
 news: Noticias
+all_news: Todas las noticias
 newsletter:
   back: Regresar
   error: "Ay caramba! Hubo un error al procesar tu solicitud. Por favor, inténtalo de nuevo."

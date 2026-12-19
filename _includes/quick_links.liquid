@@ -1,0 +1,28 @@
+{%- comment -%}
+  Row of labelled links under the name on the homepage (page.quick_links).
+  Each item is either
+    - social: <key of _data/socials.yml>   (URL and icon resolved by social_url.liquid)
+      label: optional override
+  or
+    - url: /assets/pdf/cv.pdf
+      icon: file-pdf
+      label: CV (PDF)
+{%- endcomment -%}
+<ul class="quick-links">
+  {%- for item in page.quick_links -%}
+    {%- if item.social -%}
+      {%- assign social_value = site.data.socials[item.social] -%}
+      {%- include social_url.liquid key=item.social value=social_value -%}
+    {%- else -%}
+      {%- assign url = item.url | relative_url -%}
+      {%- assign icon = item.icon -%}
+      {%- assign label = '' -%}
+    {%- endif -%}
+    {%- if item.label -%}{%- assign label = item.label -%}{%- endif -%}
+    {%- if url != '' -%}
+      <li>
+        <a href="{{ url }}">{% include icon.liquid name=icon %}<span>{{ label }}</span></a>
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>

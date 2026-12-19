@@ -391,3 +391,25 @@
 {% if site.newsletter.enabled %}
   <script defer src="{{ '/assets/js/newsletter.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}
+
+<!-- Speculation rules: prerender same-site pages when a link is hovered or pressed
+     (Chromium; ignored elsewhere). Files, the feed and the standalone tools are excluded. -->
+<script type="speculationrules">
+  {
+    "prerender": [
+      {
+        "where": {
+          "and": [
+            { "href_matches": "{{ '/*' | relative_url }}" },
+            { "not": { "href_matches": "{{ '/assets/*' | relative_url }}" } },
+            { "not": { "href_matches": "{{ '/*.xml' | relative_url }}" } },
+            { "not": { "href_matches": "{{ '/cmo2026/*' | relative_url }}" } },
+            { "not": { "href_matches": "{{ '/rot4man/*' | relative_url }}" } },
+            { "not": { "selector_matches": "[rel~=nofollow], [download], [target=_blank]" } }
+          ]
+        },
+        "eagerness": "moderate"
+      }
+    ]
+  }
+</script>

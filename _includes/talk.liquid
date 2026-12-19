@@ -13,9 +13,7 @@
               {{ type_style }}
             {% endif -%}
           >
-            <div style="color: #ffffff">
-              {{- site.data[site.active_lang].strings.talkTypes[talk.type] -}}
-            </div>
+            {{- site.data[site.active_lang].strings.talkTypes[talk.type] -}}
           </abbr>
         {% else %}
           <abbr class="badge rounded w-100">{{ talk.type }}</abbr>
