@@ -1,4 +1,5 @@
 ---
+published: false # template placeholder; see the Phase 4 plan for teaching/books
 page_id: projects
 layout: page
 title: projetos

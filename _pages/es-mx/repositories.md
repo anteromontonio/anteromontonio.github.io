@@ -1,4 +1,5 @@
 ---
+published: false # template placeholder; see the Phase 4 plan for teaching/books
 page_id: repositories
 layout: page
 permalink: /repositories/
