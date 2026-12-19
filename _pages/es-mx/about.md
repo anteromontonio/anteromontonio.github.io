@@ -8,6 +8,9 @@ subtitle: "A los grupos, como a las personas, se les reconoce por sus acciones"
 profile:
   align: right
   image: tero_polyhedra.png
+  image_width: 706
+  image_height: 983
+  image_alt: "Antonio Montero dando una plática, sosteniendo un modelo de papel de un poliedro estrellado frente a una diapositiva titulada Regular stellated polyhedra"
   image_circular: false # crops the image to make it circular
   more_info: >
     <div class='card hoverable mt-2 p-2 '>
@@ -16,7 +19,7 @@ profile:
      <a href='https://maps.app.goo.gl/nD85HpPG4VYQbUmZ8' target='_blank'>Jadranska 19, 1000 Ljubljana,
      Eslovenia</a>
      </div>
-     <div class='card hpverable mt-2 p-2'>
+     <div class='card hoverable mt-2 p-2'>
      <p><a href='https://www.pef.uni-lj.si/en/home-page/' target='_blank'>Facultad de Educación</a></p>
      <p><a href='https://www.uni-lj.si/en/university' target='_blank'>Universidad de Ljubljana </a></p>
      <a href='https://maps.app.goo.gl/xHv3fG4MfRnqsx9o8' target='_blank'>Kardeljeva ploščad 16, 1000 Ljubljana, 
@@ -37,4 +40,4 @@ Mis intereses de investigación están alrededor de las propiedades de simetría
 
 En una nota más personal, soy un nerd del café: disfruto no solo preparar y beber café delicioso sino también aprender sobre el proceso tanto como puedo. He estado atraído por la música toda mi vida; esta atracción ha tomado varias formas a lo largo de los años: puedo desenvolverme con varios instrumentos pero no soy particularmente talentoso en ninguno de ellos. También me interesa la producción musical.
 
-También tengo la tendencia de escribir y compartir mis ideas. Mi [blog personal](https://anteromontonio.github.io/blog/) está alojado en este sitio web; agradecería que le echaras un vistazo.
+También tengo la tendencia de escribir y compartir mis ideas. Mi [blog personal](/blog/) está alojado en este sitio web; agradecería que le echaras un vistazo.

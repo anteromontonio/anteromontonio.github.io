@@ -6,7 +6,7 @@ title: blank # the website title (if blank, full name will be used instead)
 first_name: Antonio
 middle_name:
 last_name: Montero
-keywords: jekyll, jekyll-theme, academic-website, portfolio-website # add your own keywords or leave empty
+keywords: Antonio Montero, mathematics, abstract polytopes, maniplexes, maps on surfaces, symmetry, University of Ljubljana # add your own keywords or leave empty
 icon: ☕️ # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
 url: https://anteromontonio.github.io # the base hostname & protocol for your site
@@ -61,9 +61,9 @@ max_width: 1000px
 # -----------------------------------------------------------------------------
 # Display links to the page with a preview object on social media.
 # see https://schema.org/docs/faq.html for more information
-serve_og_meta: false # Include Open Graph meta tags in the HTML head
-serve_schema_org: false # Include Schema.org in the HTML head
-og_image: # The site-wide (default for all links) Open Graph preview image
+serve_og_meta: true # Include Open Graph meta tags in the HTML head
+serve_schema_org: true # Include Schema.org in the HTML head
+og_image: https://anteromontonio.github.io/assets/img/og-card.jpg # The site-wide (default for all links) Open Graph preview image
 
 # -----------------------------------------------------------------------------
 # Analytics and search engine verification
@@ -218,6 +218,10 @@ exclude:
   - UPGRADING.md
   - vendor
   - posts_archive
+  - citations.ipynb
+  - requirements.txt
+  - google_scholar_crawler/
+  - node_modules/
 keep_files:
   - CNAME
   - .nojekyll
@@ -250,6 +254,18 @@ plugins:
 defaults:
   - scope:
       path: "assets"
+    values:
+      sitemap: false
+  - scope:
+      path: "cmo2026"
+    values:
+      sitemap: false
+  - scope:
+      path: "_pages/en-gb/dropdown.md"
+    values:
+      sitemap: false
+  - scope:
+      path: "_pages/es-mx/dropdown.md"
     values:
       sitemap: false
 
@@ -438,7 +454,7 @@ enable_google_analytics: false # enables google analytics
 enable_cronitor_analytics: false # enables cronitor RUM analytics
 enable_pirsch_analytics: false # enables Pirsch analytics (https://pirsch.io/)
 enable_openpanel_analytics: false # enables Openpanel analytics (https://openpanel.dev/)
-enable_google_verification: true # enables google site verification
+enable_google_verification: false # enables google site verification
 enable_bing_verification: false # enables bing site verification
 enable_masonry: true # enables automatic project cards arrangement
 enable_math: true # enables math typesetting (uses MathJax)

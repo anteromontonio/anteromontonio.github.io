@@ -66,8 +66,15 @@
 {% elsif site.icon != blank %}
   <link rel="shortcut icon" href="{{ site.icon | prepend: '/assets/img/' | relative_url | bust_file_cache}}">
 {% endif %}
-<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url | bust_css_cache }}">
-<link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
+{% comment %} bust_css_cache hashed an empty string, so the version never changed; use the build time {% endcomment %}
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+{% if page.collection == 'posts' %}
+  {% comment %} posts are not translated page-by-page, so no hreflang; canonical as before {% endcomment %}
+  <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
+{% else %}
+  {% comment %} canonical + hreflang alternates for en-gb / es-mx (jekyll-polyglot) {% endcomment %}
+  {% I18n_Headers %}
+{% endif %}
 
 {% if site.enable_darkmode %}
   <!-- Dark Mode -->

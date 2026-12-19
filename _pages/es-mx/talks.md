@@ -11,7 +11,7 @@ tabs: true
 Numeritos:
 
 - Número total de pláticas: {{ site.data.talks | size }}.
-- Número de pláticas como pleanario/invitado: {{ site.data.talks | where: "type", "Invited speaker"  | size }}.
+- Número de pláticas como plenario/invitado: {{ site.data.talks | where: "type", "Invited speaker"  | size }}.
 - Número de pláticas por invitación (donde todas las pláticas fueron por invitación): {{ site.data.talks | where: "type", "By invitation"  | size }}.
 - Número de pláticas por solicitud: {{ site.data.talks | where: "type", "Contributed"  | size }}.
 
