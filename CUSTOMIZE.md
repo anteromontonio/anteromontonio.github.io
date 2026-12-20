@@ -73,7 +73,7 @@ The project is structured as follows, focusing on the main components that you w
 │   └── 📂 json/
 │       └── 📄 resume_LANG.json: CV in JSON format (https://jsonresume.org/)
 ├── 📂 _bibliography/
-│   └── 📄 papers.bib: bibliography in BibTeX format
+│   └── 📄 website.bib: bibliography in BibTeX format
 ├── 📂 _books/: contains the bookshelf pages
 │   └── 📂 LANG/: must have one for each language defined in _config.yml
 ├── 📄 _config.yml: the configuration file of the template
@@ -167,7 +167,7 @@ The agent is designed to be patient and helpful, explaining each step clearly so
 
 **Example scenarios where verification is important:**
 
-- If the agent suggests a BibTeX entry, verify the syntax matches existing entries in your `_bibliography/papers.bib` file
+- If the agent suggests a BibTeX entry, verify the syntax matches existing entries in your `_bibliography/website.bib` file
 - If the agent modifies your `_config.yml`, check that indentation is correct (YAML is very sensitive to spacing)
 - If the agent creates a new blog post or page, verify the frontmatter (the metadata at the top) is correct
 - If the agent suggests changes to theme colors or styling, preview your site locally to ensure the changes look as intended
@@ -433,7 +433,7 @@ If you want to add category and tag support (like the blog posts have), you need
 
 ## Adding a new publication
 
-To add publications create a new entry in the [\_bibliography/papers.bib](_bibliography/papers.bib) file. You can find the BibTeX entry of a publication in Google Scholar by clicking on the quotation marks below the publication title, then clicking on "BibTeX", or also in the conference page itself. By default, the publications will be sorted by year and the most recent will be displayed first. You can change this behavior and more in the `Jekyll Scholar` section in [\_config.yml](_config.yml) file.
+To add publications create a new entry in the [\_bibliography/website.bib](_bibliography/website.bib) file. You can find the BibTeX entry of a publication in Google Scholar by clicking on the quotation marks below the publication title, then clicking on "BibTeX", or also in the conference page itself. By default, the publications will be sorted by year and the most recent will be displayed first. You can change this behavior and more in the `Jekyll Scholar` section in [\_config.yml](_config.yml) file.
 
 You can add extra information to a publication, like a PDF file in the `assets/pdfs/` directory and add the path to the PDF file in the BibTeX entry with the `pdf` field. Some of the supported fields are: `abstract`, `altmetric`, `annotation`, `arxiv`, `bibtex_show`, `blog`, `code`, `dimensions`, `doi`, `eprint`, `hal`, `html`, `isbn`, `pdf`, `pmid`, `poster`, `slides`, `supp`, `video`, and `website`.
 

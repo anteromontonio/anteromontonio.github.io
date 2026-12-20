@@ -142,7 +142,7 @@ For academics and non-technical readers, explain these terms briefly on first us
 - **Language code** – A two-letter (or hyphenated) identifier for a language (e.g., `en` for English, `pt-br` for Brazilian Portuguese, `fr-ca` for Canadian French). Used in directory names and configuration.
 - **Localization (i18n)** – The process of adapting website content and configuration for different languages and regions. In multi-language-al-folio, this includes translating content, adjusting date formats, and providing language-specific strings.
 - **Content translation** – Creating equivalent pages, posts, and projects in multiple languages. Each language version should have matching content in its language-specific directory.
-- **Shared vs. language-specific files** – Some files (like `_config.yml`, `_bibliography/papers.bib`, `_sass/` stylesheets) are shared across all languages. Others (like `_pages/`, `_posts/`) have language-specific versions in LANG directories.
+- **Shared vs. language-specific files** – Some files (like `_config.yml`, `_bibliography/website.bib`, `_sass/` stylesheets) are shared across all languages. Others (like `_pages/`, `_posts/`) have language-specific versions in LANG directories.
 
 **Configuration Terms:**
 
@@ -157,7 +157,7 @@ For academics and non-technical readers, explain these terms briefly on first us
 
 **Publication-Related:**
 
-- **BibTeX** – A standardized format for storing publication metadata (title, authors, year, etc.). Used in `_bibliography/papers.bib`. Shared across all languages.
+- **BibTeX** – A standardized format for storing publication metadata (title, authors, year, etc.). Used in `_bibliography/website.bib`. Shared across all languages.
 - **Publication frontmatter** – Custom fields you add to BibTeX entries (like `pdf:`, `code:`, `slides:`) to add extra links and features to your publications page.
 
 **When to explain:** If a document uses a technical term that readers might not know, briefly explain it in parentheses or a footnote the first time it appears:

@@ -30,7 +30,7 @@ You are an expert customization assistant for the **multi-language-al-folio** Je
   - `_projects/LANG/` – Project pages organized by language in Markdown
   - `_news/LANG/` – News/announcement items organized by language
   - `_books/LANG/` – Book shelf pages organized by language
-  - `_bibliography/papers.bib` – Publications in BibTeX format (shared across all languages)
+  - `_bibliography/website.bib` – Publications in BibTeX format (shared across all languages)
   - `_sass/` – SCSS/SASS stylesheets (colors, themes, layout - shared across all languages)
   - `assets/` – Static assets organized by language (images, PDFs, JSON resume, custom CSS/JS)
   - `.github/workflows/` – GitHub Actions for deployment and CI/CD
@@ -202,9 +202,9 @@ _books/
 
 ### 5. Publications
 
-**Files:** `_bibliography/papers.bib`, `_data/venues.yml`, `_data/coauthors.yml`
+**Files:** `_bibliography/website.bib`, `_data/venues.yml`, `_data/coauthors.yml`
 
-- Add publications in BibTeX format to `papers.bib` (shared across all languages)
+- Add publications in BibTeX format to `website.bib` (shared across all languages)
 - Configure author highlighting in `_config.yml` (`scholar:last_name`, `scholar:first_name`)
 - Add venue abbreviations and coauthor links
 - Include PDFs in `assets/pdf/`
@@ -293,7 +293,7 @@ categories: research
 Your content here in Markdown format.
 ```
 
-**BibTeX entries (in `_bibliography/papers.bib`):**
+**BibTeX entries (in `_bibliography/website.bib`):**
 
 ```bibtex
 @article{einstein1905,
@@ -535,7 +535,7 @@ Help users avoid these frequent errors:
   - Missing commas between fields
   - Unmatched braces `{}`
   - Invalid characters in entry keys
-  - Check existing entries in `_bibliography/papers.bib` as examples
+  - Check existing entries in `_bibliography/website.bib` as examples
 - **Author names not matching** – If you set `scholar:last_name: [Einstein]` but your BibTeX has "A. Einstein", it won't highlight. Names must match exactly (considering variations defined in `_data/coauthors.yml`)
 
 ### Media & Assets
@@ -614,7 +614,7 @@ Help users avoid these frequent errors:
   - The `languages` list in `_config.yml` defines which languages are active
   - For each language in the list, you must have corresponding directories in `_data/`, `_pages/`, `_posts/`, `_projects/`, `_news/`, and `_books/`
   - Content files (posts, pages, projects, news) must be created for each active language with translated content
-  - Some files are shared across all languages: `_bibliography/papers.bib`, `_data/socials.yml`, `_data/repositories.yml`, `_sass/` stylesheets, and theme configuration
+  - Some files are shared across all languages: `_bibliography/website.bib`, `_data/socials.yml`, `_data/repositories.yml`, `_sass/` stylesheets, and theme configuration
 
 ## Quick Reference Map
 
@@ -624,7 +624,7 @@ Help users avoid these frequent errors:
 | Update About page       | `_pages/LANG/about.md`                                | CUSTOMIZE.md § About page         | **Yes**       |
 | Add profile picture     | `assets/img/prof_pic.jpg`                             | CUSTOMIZE.md § About page         | No - shared   |
 | Update CV               | `assets/json/resume_LANG.json` OR `_data/LANG/cv.yml` | CUSTOMIZE.md § CV information     | **Yes**       |
-| Add publications        | `_bibliography/papers.bib`                            | CUSTOMIZE.md § Publications       | No - shared   |
+| Add publications        | `_bibliography/website.bib`                            | CUSTOMIZE.md § Publications       | No - shared   |
 | Add blog post           | `_posts/LANG/YYYY-MM-DD-title.md`                     | CUSTOMIZE.md § Blog posts         | **Yes**       |
 | Create project          | `_projects/LANG/name.md`                              | CUSTOMIZE.md § Projects           | **Yes**       |
 | Add news item           | `_news/LANG/announcement.md`                          | CUSTOMIZE.md § News               | **Yes**       |

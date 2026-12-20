@@ -71,7 +71,7 @@ O projeto está estruturado da seguinte forma, com foco nos principais component
 │   └── 📂 json/
 │       └── 📄 resume_LANG.json: Currículo em formato JSON (https://jsonresume.org/)
 ├── 📂 _bibliography/
-│   └── 📄 papers.bib: bibliografia em formato BibTeX
+│   └── 📄 website.bib: bibliografia em formato BibTeX
 ├── 📂 _books/: contém as páginas da coleção de livros
 │   └── 📂 LANG/: deve existir uma para cada idioma definido em _config.yml
 ├── 📄 _config.yml: o arquivo de configuração do template
@@ -165,7 +165,7 @@ O agente é projetado para ser paciente e prestativo, explicando cada etapa clar
 
 **Cenários de exemplo onde a verificação é importante:**
 
-- Se o agente sugere uma entrada BibTeX, verifique se a sintaxe corresponde às entradas existentes em seu arquivo `_bibliography/papers.bib`
+- Se o agente sugere uma entrada BibTeX, verifique se a sintaxe corresponde às entradas existentes em seu arquivo `_bibliography/website.bib`
 - Se o agente modifica seu `_config.yml`, verifique se a indentação está correta (YAML é muito sensível ao espaçamento)
 - Se o agente cria uma nova postagem ou página de blog, verifique se o front matter (os metadados no topo) está correto
 - Se o agente sugere alterações em cores de tema ou estilo, visualize seu site localmente para garantir que as alterações pareçam conforme planejado
@@ -407,7 +407,7 @@ Se você desejar adicionar suporte a categorias e tags (como os posts de blog t�
 
 ## Adicionando uma nova publicação
 
-Para adicionar publicações, crie uma nova entrada no arquivo [\_bibliography/papers.bib](_bibliography/papers.bib). Você pode encontrar a entrada BibTeX de uma publicação no Google Scholar clicando nas aspas abaixo do título da publicação, depois em "BibTeX", ou também diretamente na página da conferência. Por padrão, as publicações serão ordenadas por ano e as mais recentes serão exibidas primeiro. Você pode alterar esse comportamento e outras configurações na seção `Jekyll Scholar` do arquivo [\_config.yml](_config.yml).
+Para adicionar publicações, crie uma nova entrada no arquivo [\_bibliography/website.bib](_bibliography/website.bib). Você pode encontrar a entrada BibTeX de uma publicação no Google Scholar clicando nas aspas abaixo do título da publicação, depois em "BibTeX", ou também diretamente na página da conferência. Por padrão, as publicações serão ordenadas por ano e as mais recentes serão exibidas primeiro. Você pode alterar esse comportamento e outras configurações na seção `Jekyll Scholar` do arquivo [\_config.yml](_config.yml).
 
 Você pode adicionar informações extras a uma publicação, como um arquivo PDF no diretório `assets/pdfs/`, e adicionar o caminho para esse arquivo na entrada BibTeX com o campo `pdf`. Alguns dos campos suportados são: `abstract`, `altmetric`, `annotation`, `arxiv`, `bibtex_show`, `blog`, `code`, `dimensions`, `doi`, `eprint`, `html`, `isbn`, `pdf`, `pmid`, `poster`, `slides`, `supp`, `video` e `website`.
 

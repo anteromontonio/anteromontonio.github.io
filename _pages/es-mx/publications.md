@@ -10,11 +10,11 @@ nav_order: 2
 {% assign hidden_preprints = 1 %} 
 
 {% capture papers_count %}
-  {% bibliography_count -f papers --query @article %}
+  {% bibliography_count -f website --query @article %}
 {% endcapture %}
 
 {% capture preprints_count %}
-  {% bibliography_count -f papers --query @unpublished %}
+  {% bibliography_count -f website --query @unpublished %}
 {% endcapture %}
 
 {% assign total_preprints = preprints_count | plus: hidden_preprints %}
