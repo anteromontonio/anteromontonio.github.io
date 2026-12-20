@@ -1,0 +1,13 @@
+{% comment %}
+  {% bibliography %} with its section headings translated. jekyll-scholar names the
+  sections once for every language (type_names in _config.yml); the translations live
+  in _data/<lang>/strings.yml under bibliography.sections ("English name": translation).
+  A language without that list gets the headings unchanged.
+{% endcomment %}
+{%- capture bibliography_html -%}{% bibliography %}{%- endcapture -%}
+{%- for section in site.data[site.active_lang].strings.bibliography.sections -%}
+  {%- capture section_from -%}<h2 class="bibliography">{{ section[0] }}</h2>{%- endcapture -%}
+  {%- capture section_to -%}<h2 class="bibliography">{{ section[1] }}</h2>{%- endcapture -%}
+  {%- assign bibliography_html = bibliography_html | replace: section_from, section_to -%}
+{%- endfor -%}
+{{ bibliography_html }}

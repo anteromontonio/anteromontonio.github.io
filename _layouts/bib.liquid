@@ -11,6 +11,11 @@
     {%- assign entry_abbr = 'arXiv' -%}
   {%- endif -%}
 {%- endif -%}
+{%- comment -%} Bib button and box: entries with bibtex_show, and every preprint {%- endcomment -%}
+{%- assign entry_bibtex_show = entry.bibtex_show -%}
+{%- if entry.type == 'unpublished' -%}
+  {%- assign entry_bibtex_show = true -%}
+{%- endif -%}
 <div class="row">
   {% if site.enable_publication_thumbnails %}
     <div class="col col-sm-2 abbr">
@@ -223,7 +228,7 @@
       {% if entry.hal %}
         <a href="https://hal.science/{{ entry.hal }}" class="btn btn-sm z-depth-0" role="button">HAL</a>
       {% endif %}
-      {% if entry.bibtex_show %}
+      {% if entry_bibtex_show %}
         <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a>
       {% endif %}
       {% if entry.html %}
@@ -411,7 +416,7 @@
       </div>
     {% endif %}
 
-    {% if entry.bibtex_show %}
+    {% if entry_bibtex_show %}
       <!-- Hidden bibtex block -->
       <div class="bibtex hidden">
         {% highlight bibtex %}

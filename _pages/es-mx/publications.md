@@ -35,6 +35,6 @@ Numeritos:
 <!-- _pages/publications.md -->
 <div class="publications">
 
-{% bibliography %}
+{% include bibliography_localized.liquid %}
 
 </div>

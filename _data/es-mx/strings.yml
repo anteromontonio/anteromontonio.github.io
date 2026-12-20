@@ -18,6 +18,14 @@ bibliography:
   supp: Supp
   video: Video
   website: Website
+  sections: # publication section headings (see _includes/bibliography_localized.liquid)
+    Journal Articles: Artículos en revistas
+    Unpublished: Preprints
+    Theses: Tesis
+    Miscellaneous: Miscelánea
+    Books: Libros
+    Book Chapters: Capítulos de libros
+    Conference Articles: Artículos en memorias de congresos
 blog:
   navigation_title: blog
   posts_in_current_lang: Entradas en español
