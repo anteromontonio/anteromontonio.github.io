@@ -46,6 +46,15 @@ teaching: # /teaching/ (_includes/teaching.liquid, _data/teaching.yml)
     textbook: Libro de texto
     seminar: Ejercicios del seminario
     eclassroom: Aula virtual (acceso UL)
+  numbers: # the "Numbers" list at the top; %s is the count
+    title: En números
+    lecturer: "Cursos como profesor: %s"
+    assistant: "Cursos como ayudante de profesor: %s"
+    education: "Cursos y talleres para profesores: %s"
+    other: "Otra docencia (escuelas de verano, entrenamiento para olimpiadas, un club de matemáticas): %s"
+    times: "(%s veces en total)"
+    total: "Número total de cursos: %s"
+    since: "Doy clases desde %s"
 books: # /books/ and each book's page (_layouts/book-shelf.liquid, book-review.liquid)
   reading: Leyendo ahora
   upnext: Próximas lecturas

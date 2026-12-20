@@ -50,6 +50,41 @@
   {%- endfor -%}
 {%- endcapture -%}
 
+{%- comment -%}
+  Numbers, as on the talks and publications pages: courses per section (and how many times
+  they were taught, when more than once each), the total, and the first year of teaching.
+{%- endcomment -%}
+{%- assign n = s.numbers -%}
+{%- assign total = 0 -%}
+{%- assign since = '9999' -%}
+{%- for section in teaching.sections -%}
+  {%- assign total = total | plus: section.courses.size -%}
+  {%- for course in section.courses -%}
+    {%- for term in course.terms -%}
+      {%- assign year = term.start | slice: 0, 4 -%}
+      {%- if year < since %}{% assign since = year %}{% endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endfor -%}
+<p>{{ n.title }}:</p>
+<ul class="teaching-numbers">
+  <li>{{ n.total | replace: '%s', total }}.</li>
+  {%- for section in teaching.sections %}
+    {%- if n[section.key] -%}
+      {%- assign times = 0 -%}
+      {%- for course in section.courses -%}
+        {%- assign times = times | plus: course.terms.size -%}
+      {%- endfor %}
+      <li>
+        {{- n[section.key] | replace: '%s', section.courses.size -}}
+        {%- if times > section.courses.size %} {{ n.times | replace: '%s', times }}{% endif -%}
+        .
+      </li>
+    {%- endif -%}
+  {%- endfor %}
+  <li>{{ n.since | replace: '%s', since }}.</li>
+</ul>
+
 {%- assign current_cards = current_cards | strip -%}
 {%- if current_cards != '' %}
   <section class="teaching-current" aria-labelledby="teaching-current">

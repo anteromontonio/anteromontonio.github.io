@@ -37,6 +37,15 @@ teaching: # /teaching/ (_includes/teaching.liquid, _data/teaching.yml)
     textbook: Textbook
     seminar: Seminar exercises
     eclassroom: E-classroom (UL login)
+  numbers: # the "Numbers" list at the top; %s is the count
+    title: Numbers
+    lecturer: "Courses as lecturer: %s"
+    assistant: "Courses as teaching assistant: %s"
+    education: "Courses and workshops for teachers: %s"
+    other: "Other teaching (summer schools, olympiad training, a maths club): %s"
+    times: "(%s times in total)"
+    total: "Total number of courses: %s"
+    since: "Teaching since %s"
 books: # /books/ and each book's page (_layouts/book-shelf.liquid, book-review.liquid)
   reading: Currently reading
   upnext: Up next
