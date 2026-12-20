@@ -70,6 +70,44 @@ end
 # text under a level-2 heading that starts with `name`, up to the next level-2 heading
 def section(body, name) = body[/^## #{name}[^\n]*\n(.*?)(?=^## |\z)/m, 1].to_s
 
+# Obsidian shows a single line break as a break, Markdown joins the lines into one paragraph:
+# so each line of plain text becomes its own paragraph, as the review reads in the vault.
+# Lists, quotes, tables and code blocks are kept together; a blank line goes wherever the kind
+# of block changes, so a table after a quote, say, is not swallowed by it.
+def line_kind(line, prev_kind)
+  case line
+  when /\A\s*([-*+]|\d+[.)])\s/ then :list
+  when /\A\s*>/ then :quote
+  when /\A\s*\|/ then :table
+  when /\A\s*#/ then :heading
+  when /\A(  |\t)/ then prev_kind == :list ? :list : :text # a list item's continuation
+  else :text
+  end
+end
+
+def vault_paragraphs(markdown)
+  out = []
+  fence = false
+  prev_kind = nil # nil after a blank line
+  markdown.each_line(chomp: true) do |line|
+    toggles = line.lstrip.start_with?("```", "~~~")
+    if fence && !toggles
+      out << line
+    elsif line.strip.empty?
+      out << line
+      prev_kind = nil
+    else
+      kind = toggles ? :fence : line_kind(line, prev_kind)
+      together = kind == prev_kind && %i[list quote table].include?(kind)
+      out << "" if prev_kind && !together && !(fence && toggles)
+      out << (kind == :text ? line.strip : line)
+      prev_kind = kind
+    end
+    fence = !fence if toggles
+  end
+  out.join("\n")
+end
+
 def highlights(body)
   quotes = section(body, "Quotes").split(/\n[ \t]*\n/).filter_map do |para|
     lines = para.strip.lines.map(&:strip)
@@ -150,7 +188,7 @@ Dir[File.join(BOOKS_DIR, "*.md")].sort.each do |path|
 
   authors = Array(fm["author"]).map { |a| plain(a) }.reject(&:empty?)
   quotes = fm["websiteHighlights"] == false ? [] : highlights(body)
-  review = clean(section(body, "Review")).strip
+  review = vault_paragraphs(clean(section(body, "Review"))).strip
 
   # the shelf sorts each group by `date`: the day finished (else started) for read books,
   # the day started for the ones being read
