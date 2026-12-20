@@ -47,7 +47,7 @@ teaching: # /teaching/ (_includes/teaching.liquid, _data/teaching.yml)
     seminar: Ejercicios del seminario
     eclassroom: Aula virtual (acceso UL)
   numbers: # the "Numbers" list at the top; %s is the count
-    title: En números
+    title: Numeritos
     lecturer: "Cursos como profesor: %s"
     assistant: "Cursos como ayudante de profesor: %s"
     education: "Cursos y talleres para profesores: %s"
