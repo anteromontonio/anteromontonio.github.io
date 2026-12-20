@@ -287,13 +287,16 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
+// The current page in a navbar dropdown is marked like the current page in the bar itself
+// (theme colour, bolder), not with a solid fill (whose text colour this theme never defined).
 .dropdown-item.active,
 .dropdown-item:active {
-  background-color: var(--global-hover-color);
-  color: var(--global-hover-text-color) !important;
+  background-color: transparent;
+  color: var(--global-theme-color) !important;
+  font-weight: bolder;
 
   &:hover {
-    color: var(--global-hover-text-color);
+    color: var(--global-hover-color) !important;
   }
 }
 

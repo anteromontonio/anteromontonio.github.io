@@ -63,7 +63,9 @@
               {% if p.dropdown %}
                 {% assign has_active_child = false %}
                 {% for child in p.children %}
-                  {% if page.title == child.title %}
+                  {% comment %} a child is current on its own page and on the pages under it (/books/1984/) {% endcomment %}
+                  {% assign url_head = page.url | slice: 0, child.permalink.size %}
+                  {% if page.title == child.title or url_head == child.permalink and child.permalink != '/' %}
                     {% assign has_active_child = true %}
                   {% endif %}
                 {% endfor %}
@@ -87,8 +89,9 @@
                       {% if child.title == 'divider' %}
                         <div class="dropdown-divider"></div>
                       {% else %}
+                        {% assign url_head = page.url | slice: 0, child.permalink.size %}
                         <a
-                          class="dropdown-item {% if page.title == child.title %}active{% endif %}"
+                          class="dropdown-item {% if page.title == child.title or url_head == child.permalink and child.permalink != '/' %}active{% endif %}"
                           href="{% if child.permalink contains '://' %}{{ child.permalink }}{% else %}{{ child.permalink | relative_url }}{% endif %}"
                         >
                           {{- child.title -}}
