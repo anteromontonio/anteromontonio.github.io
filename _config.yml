@@ -343,7 +343,9 @@ scholar:
   order: descending
 
   group_by: type, year
-  group_order: descending
+  # sections in this order (ascending), years newest first (descending)
+  group_order: ascending, descending
+  type_order: [article, unpublished, thesis, misc]
 
 # Display different badges withs stats for your publications
 # Customize badge behavior in _layouts/bib.liquid

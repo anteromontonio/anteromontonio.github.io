@@ -1,13 +1,24 @@
 ---
 ---
+{%- comment -%}
+  Venue badge. Preprints imported from arXiv (e.g. via JabRef) carry archiveprefix/eprint
+  but no abbr: give them the arXiv badge, as for papers with an arxiv field.
+{%- endcomment -%}
+{%- assign entry_abbr = entry.abbr -%}
+{%- if entry_abbr == blank -%}
+  {%- assign entry_archive = entry.archiveprefix | downcase -%}
+  {%- if entry.arxiv or entry_archive == 'arxiv' -%}
+    {%- assign entry_abbr = 'arXiv' -%}
+  {%- endif -%}
+{%- endif -%}
 <div class="row">
   {% if site.enable_publication_thumbnails %}
     <div class="col col-sm-2 abbr">
-      {%- if entry.abbr -%}
-        {%- if site.data.venues[entry.abbr] -%}
+      {%- if entry_abbr -%}
+        {%- if site.data.venues[entry_abbr] -%}
           {% assign venue_style = null %}
-          {% if site.data.venues[entry.abbr].color != blank %}
-            {% assign venue_style = site.data.venues[entry.abbr].color | prepend: 'style="background-color:' | append: '"' %}
+          {% if site.data.venues[entry_abbr].color != blank %}
+            {% assign venue_style = site.data.venues[entry_abbr].color | prepend: 'style="background-color:' | append: '"' %}
           {%- endif -%}
           <abbr
             class="badge rounded w-100"
@@ -15,14 +26,14 @@
               {{ venue_style }}
             {% endif -%}
           >
-            {% if site.data.venues[entry.abbr].url %}
-              <a href="{{ site.data.venues[entry.abbr].url }}">{{ entry.abbr }}</a>
+            {% if site.data.venues[entry_abbr].url %}
+              <a href="{{ site.data.venues[entry_abbr].url }}">{{ entry_abbr }}</a>
             {% else %}
-              <div>{{- entry.abbr -}}</div>
+              <div>{{- entry_abbr -}}</div>
             {% endif %}
           </abbr>
         {% else %}
-          <abbr class="badge rounded w-100">{{ entry.abbr }}</abbr>
+          <abbr class="badge rounded w-100">{{ entry_abbr }}</abbr>
         {% endif %}
       {% endif %}
       {% if entry.preview %}
