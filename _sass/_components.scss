@@ -826,6 +826,124 @@ footer.sticky-bottom a {
   }
 }
 
+// One book's page (_layouts/book-review.liquid) -------------------------------
+
+.book-back {
+  margin: 0 0 1.25rem;
+  font-size: 0.875rem;
+
+  a {
+    color: var(--global-text-color-light);
+
+    &:hover {
+      color: var(--global-theme-color);
+    }
+  }
+}
+
+.book-header {
+  margin-bottom: 0.5rem;
+
+  &.has-cover {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: 1.75rem;
+    align-items: start;
+  }
+
+  .post-title {
+    margin-bottom: 0.35rem;
+  }
+
+  .book-byline {
+    margin: 0 0 0.6rem;
+    font-size: 1.1rem;
+  }
+
+  .book-facts {
+    margin: 0 0 0.6rem;
+    color: var(--global-text-color-light);
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+
+    // a fact wraps as a whole (never "Read / in 2024"); the dot stays at the end of the line
+    span {
+      white-space: nowrap;
+    }
+
+    span:not(:last-child)::after {
+      content: "\00a0\00a0\00B7\00a0";
+    }
+  }
+
+  .book-rating {
+    margin: 0;
+  }
+
+  .links {
+    margin: 1.1rem 0 0;
+  }
+
+  // same as the publication, talk and teaching buttons
+  .links a.btn {
+    color: var(--global-text-color);
+    border: 1px solid var(--border-strong);
+    padding: 0.25rem 1rem;
+
+    &:hover {
+      color: var(--global-theme-color);
+      border-color: var(--global-theme-color);
+    }
+  }
+}
+
+.book-review,
+.book-highlights {
+  margin-top: 2.25rem;
+
+  > h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    font-size: 1.35rem;
+    margin-bottom: 1rem;
+  }
+
+  > p,
+  > ul,
+  > ol,
+  > blockquote {
+    max-width: 70ch;
+  }
+}
+
+// Kindle highlights: quiet quotations, not the large blockquote of the posts
+.book-highlights blockquote {
+  margin: 0 0 1.1rem;
+  padding: 0.1rem 0 0.1rem 1rem;
+  border-left-width: 3px;
+  background: none;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 575.98px) {
+  .book-header {
+    &.has-cover {
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    .post-title {
+      font-size: 1.5rem;
+    }
+
+    .book-byline {
+      font-size: 1rem;
+    }
+  }
+}
+
 // Collapsed (phone) navbar: the items are right-aligned, so are their submenus
 @media (max-width: 575.98px) {
   .navbar-nav .dropdown-menu {

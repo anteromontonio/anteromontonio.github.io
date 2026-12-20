@@ -46,7 +46,7 @@ teaching: # /teaching/ (_includes/teaching.liquid, _data/teaching.yml)
     textbook: Libro de texto
     seminar: Ejercicios del seminario
     eclassroom: Aula virtual (acceso UL)
-books: # /books/ (_layouts/book-shelf.liquid, _data/books.yml)
+books: # /books/ and each book's page (_layouts/book-shelf.liquid, book-review.liquid)
   reading: Leyendo ahora
   upnext: Próximas lecturas
   read: Leídos
@@ -54,6 +54,13 @@ books: # /books/ (_layouts/book-shelf.liquid, _data/books.yml)
   books: libros
   and: "y"
   rating: "Calificación: %s de 5"
+  all: Todos los libros
+  review: Reseña
+  highlights: Subrayados
+  status_reading: "Leyendo desde %s"
+  status_upnext: Próxima lectura
+  status_read: "Leído en %s"
+  published: "Publicado en %s"
 blog:
   navigation_title: blog
   posts_in_current_lang: Entradas en español
@@ -193,6 +200,7 @@ search:
     description: Cambiar el tema del sitio a claro
     title: Cambiar tema a claro
   navigation: Menú de navegación
+  books: Libros
   news: Noticias
   placeholder: Escribe para buscar
   posts: Posts

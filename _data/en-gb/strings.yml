@@ -37,7 +37,7 @@ teaching: # /teaching/ (_includes/teaching.liquid, _data/teaching.yml)
     textbook: Textbook
     seminar: Seminar exercises
     eclassroom: E-classroom (UL login)
-books: # /books/ (_layouts/book-shelf.liquid, _data/books.yml)
+books: # /books/ and each book's page (_layouts/book-shelf.liquid, book-review.liquid)
   reading: Currently reading
   upnext: Up next
   read: Read
@@ -45,6 +45,13 @@ books: # /books/ (_layouts/book-shelf.liquid, _data/books.yml)
   books: books
   and: and
   rating: "Rated %s out of 5"
+  all: All books
+  review: Review
+  highlights: Highlights
+  status_reading: "Reading since %s"
+  status_upnext: Up next
+  status_read: "Read in %s"
+  published: "First published %s"
 blog:
   navigation_title: blog
   posts_in_current_lang: Posts in English
@@ -184,6 +191,7 @@ search:
     description: Change the theme of the site to Light
     title: Change theme to light
   navigation: Navigation menu
+  books: Books
   news: News
   placeholder: Type to start searching
   posts: Posts

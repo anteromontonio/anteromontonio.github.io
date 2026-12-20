@@ -2,17 +2,24 @@
 layout: page
 ---
 {%- comment -%}
-  /books/: the shelf in _data/books.yml (made by bin/sync-books.rb from the vault).
+  /books/: every page of the books collection (_books/, made by bin/sync-books.rb from the vault).
   Currently reading, up next, then the books read, by year. Covers are local WebP files,
-  lazy-loaded into fixed 2:3 boxes; each cover and title links to the book on Goodreads.
+  lazy-loaded into fixed 2:3 boxes; each cover and title links to the book's own page.
 {%- endcomment -%}
 {{ content }}
 
 {%- assign s = site.data[site.active_lang].strings.books -%}
-{%- assign shelf = site.data.books -%}
-{%- assign reading = shelf | where: 'status', 'reading' -%}
-{%- assign upnext = shelf | where: 'status', 'upnext' -%}
-{%- assign read_by_year = shelf | where: 'status', 'read' | group_by: 'year' -%}
+{%- assign reading = site.books | where: 'status', 'reading' | sort: 'date' | reverse -%}
+{%- assign upnext = site.books | where: 'status', 'upnext' | sort: 'title' -%}
+{%- comment -%} newest first: books by the day finished, then the year groups by year {%- endcomment -%}
+{%- assign read_by_year = site.books
+  | where: 'status', 'read'
+  | sort: 'date'
+  | reverse
+  | group_by: 'year'
+  | sort: 'name'
+  | reverse
+-%}
 
 {%- if reading.size > 0 %}
   <section class="bookshelf" aria-labelledby="books-reading">

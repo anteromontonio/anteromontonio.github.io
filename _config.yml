@@ -145,8 +145,8 @@ newsletter:
 # -----------------------------------------------------------------------------
 
 collections:
-  books:
-    output: false
+  books: # one page per book, made by bin/sync-books.rb from the vault (_books/en-gb/)
+    output: true
     # this is needed to avoid adding language here, like /:collection/:lang/:title/
     permalink: /:collection/:title/
   news:
@@ -302,7 +302,7 @@ jekyll-archives:
       language: "/blog/:type/:name/"
       # categories: "/blog/:type/:name/"
   books:
-    enabled: [] # no book archives until the shelf is built from the vault (Phase 4 plan)
+    enabled: [] # no /books/<year>/ archives: the /books/ shelf already groups the books by year
 
 # display_tags: ["formatting", "images", "links", "math", "code", "blockquotes"] # these tags will be displayed on the front page of your blog
 # display_categories: ["external-services"] # these categories will be displayed on the front page of your blog

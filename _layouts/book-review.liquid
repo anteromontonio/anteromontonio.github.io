@@ -1,257 +1,87 @@
 ---
 layout: default
 ---
-{% assign year = page.started | date: '%Y' %}
-{% assign tags = page.tags | join: '' %}
-{% assign categories = page.categories | join: '' %}
+{%- comment -%}
+  One book of the books collection (_books/en-gb/, made by bin/sync-books.rb from the vault note):
+  cover, title, authors, year published, when it was read, rating and Goodreads link; then the
+  review (the page's text, if any) and the Kindle highlights (page.highlights, if any).
+{%- endcomment -%}
+{%- assign s = site.data[site.active_lang].strings.books -%}
+{%- assign review = content | strip -%}
+{%- capture when -%}
+  {%- case page.status -%}
+    {%- when 'read' -%}
+      {%- if page.years -%}
+        {%- assign years = page.years | array_to_sentence_string: s.and -%}
+        {{ s.status_read | replace: '%s', years }}
+      {%- endif -%}
+    {%- when 'reading' -%}
+      {%- if page.date -%}
+        {%- assign month = page.date | date: '%-m' | minus: 1 -%}
+        {%- capture since -%}{{ site.data[site.active_lang].strings.teaching.months[month] }}&nbsp;{{ page.date | date: '%Y' }}{%- endcapture -%}
+        {{ s.status_reading | replace: '%s', since }}
+      {%- else -%}
+        {{ s.reading }}
+      {%- endif -%}
+    {%- when 'upnext' -%}
+      {{ s.status_upnext }}
+  {%- endcase -%}
+{%- endcapture -%}
 
-{% if page._styles %}
-  <!-- Page/Post style -->
-  <style type="text/css">
-    {{ page._styles }}
-  </style>
-{% endif %}
+<div class="post book-page">
+  <p class="book-back">
+    <a href="{{ '/books/' | relative_url }}{% if page.year %}#books-{{ page.year }}{% endif %}">← {{ s.all }}</a>
+  </p>
 
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">{{ page.title }}</h1>
-    {% if page.author or page.released %}
-      <p class="post-meta">
-        {% if page.author %}
-          {{ page.author }}
-        {% endif %}
-        {% if page.author and page.released %} &nbsp;&middot;&nbsp; {% endif %}
-        {% if page.released %}
-          {{ page.released }}
-        {% endif %}
+  <header class="post-header book-header{% if page.cover %} has-cover{% endif %}">
+    {%- if page.cover %}
+      <span class="book-cover">
+        <img src="{{ page.cover | relative_url }}" alt="" width="200" height="300" fetchpriority="high">
+      </span>
+    {%- endif %}
+    <div class="book-heading">
+      <h1 class="post-title">{{ page.title }}</h1>
+      <p class="book-byline">{{ page.authors | array_to_sentence_string: s.and }}</p>
+      <p class="book-facts">
+        {%- if page.released %}<span>{{ s.published | replace: '%s', page.released }}</span> {% endif -%}
+        {%- if when != '' %}<span>{{ when }}</span>{% endif -%}
       </p>
-    {% endif %}
-
-    {% if page.started or page.finished or page.stars %}
-      <p class="post-meta">
-        {% if page.started %}
-          <span style="color: var(--global-tip-block) !important">{% include icon.liquid name="play" %}</span> <em>{{ page.started }}</em>
-        {% endif %}
-        {% if page.finished %}
-          {% if page.started %}
-            &nbsp;&middot;&nbsp;
-          {% endif %}
-          <span style="color: #e56565 !important">{% include icon.liquid name="stop" %}</span> <em>{{ page.finished }}</em>
-        {% endif %}
-        {% if page.stars %}
-          {% if page.started or page.finished %}
-            &nbsp;&middot;&nbsp;
-          {% endif %}
-          {% if page.goodreads_review %}
-            <a target="_blank" href="https://www.goodreads.com/review/show/{{ page.goodreads_review }}">{% include icon.liquid name="goodreads-g" %}
-          {% endif %}
-          {% assign full_stars = page.stars | floor %}
-          {% assign half_star = page.stars | minus: full_stars %}
-          {% assign empty_stars = 5 | minus: full_stars %}
-          {% if half_star > 0 %}
-            {% assign empty_stars = empty_stars | minus: 1 %}
-          {% endif %}
-          {% for i in (1..full_stars) -%}
-            {% include icon.liquid name="star-filled" %}
-          {%- endfor -%}
-          {%- if half_star > 0 %}{% include icon.liquid name="star-half-stroke" %}{% endif -%}
-          {%- for i in (1..empty_stars) -%}
-            {% include icon.liquid name="star" %}
-          {%- endfor -%}
-          {% if page.goodreads_review %}
-            </a>
-          {% endif %}
-        {% endif %}
-        {% if page.buy_link %}
-          {% if page.started or page.finished or page.stars %}
-            &nbsp;&middot;&nbsp;
-          {% endif %}
-          <a target="_blank" href="{{ page.buy_link }}"
-            >{% include icon.liquid name="cart-shopping" %}
-            {% assign is_amazon_link = page.buy_link | slice: 0, 19 %}
-            {% if is_amazon_link == 'https://www.amazon.' %}
-              {% include icon.liquid name="amazon" %}
-            {% endif %}
-          </a>
-        {% endif %}
-      </p>
-    {% endif %}
-    <p class="post-tags">
-      <a href="{{ year | prepend: '/books/' | relative_url }}"> {% include icon.liquid name="calendar" %} {{ year }}</a>
-      {% if tags != '' %}
-        &nbsp;&middot;&nbsp;
-        {% for tag in page.tags %}
-          <a href="{{ tag | slugify | prepend: '/books/tag/' | relative_url }}"> {% include icon.liquid name="hashtag" %} {{ tag }}</a>
-          {% unless forloop.last %}
-            &nbsp;
-          {% endunless %}
-        {% endfor %}
-      {% endif %}
-
-      {% if categories != '' %}
-        &nbsp;&middot;&nbsp;
-        {% for category in page.categories %}
-          <a href="{{ category | slugify | prepend: '/books/category/' | relative_url }}"> {% include icon.liquid name="tag" %} {{ category }}</a>
-          {% unless forloop.last %}
-            &nbsp;
-          {% endunless %}
-        {% endfor %}
-      {% endif %}
-    </p>
-    <hr>
+      {%- if page.rating %}
+        <span
+          class="book-rating"
+          style="--rating: {{ page.rating | times: 20 }}%"
+          role="img"
+          aria-label="{{ s.rating | replace: '%s', page.rating }}"
+        ></span>
+      {%- endif %}
+      {%- if page.goodreads %}
+        <p class="links">
+          <a class="btn btn-sm z-depth-0" href="{{ page.goodreads }}">Goodreads</a>
+        </p>
+      {%- endif %}
+    </div>
   </header>
 
   <article>
-    {% if content == '' %}
-      <figure class="empty-review">
-        {% if page.cover %}
-          <img class="empty-review-cover" alt="{{ page.title }} cover" src="{{ site.baseurl }}/{{ page.cover }}">
-          <figcaption class="empty-review-caption">
-            Cover of <em>{{ page.title }}</em>
-          </figcaption>
-        {% elsif page.olid %}
-          <img class="empty-review-cover" alt="{{ page.title }} cover" src="http://covers.openlibrary.org/b/olid/{{ page.olid }}-L.jpg?default=false">
-          <figcaption class="empty-review-caption">
-            Cover of <em>{{ page.title }}</em> on the <a href="https://openlibrary.org/olid/{{ page.olid }}">Open Library</a>.
-          </figcaption>
-        {% elsif page.isbn %}
-          <img class="empty-review-cover" alt="{{ page.title }} cover" src="http://covers.openlibrary.org/b/isbn/{{ page.isbn }}-L.jpg?default=false">
-          <figcaption class="empty-review-caption">
-            Cover of <em>{{ page.title }}</em> on the <a href="https://openlibrary.org/isbn/{{ page.isbn }}">Open Library</a>.
-          </figcaption>
-        {% endif %}
-      </figure>
-      {% assign status = page.status | upcase %}
-      <div class="clearfix">
-        <h4>{{ status }}</h4>
-      </div>
-    {% else %}
-      <figure>
-        {% if page.cover %}
-          <img alt="{{ page.title }} cover" src="{{ site.baseurl }}/{{ page.cover }}">
-          <figcaption>
-            Cover of <em>{{ page.title }}</em>
-          </figcaption>
-        {% elsif page.olid %}
-          <img alt="{{ page.title }} cover" src="http://covers.openlibrary.org/b/olid/{{ page.olid }}-L.jpg?default=false">
-          <figcaption>
-            Cover of <em>{{ page.title }}</em> on the <a href="https://openlibrary.org/olid/{{ page.olid }}">Open Library</a>.
-          </figcaption>
-        {% elsif page.isbn %}
-          <img alt="{{ page.title }} cover" src="http://covers.openlibrary.org/b/isbn/{{ page.isbn }}-L.jpg?default=false">
-          <figcaption>
-            Cover of <em>{{ page.title }}</em> on the <a href="https://openlibrary.org/isbn/{{ page.isbn }}">Open Library</a>.
-          </figcaption>
-        {% endif %}
-      </figure>
-      <br class="mobile-break" clear="right">
-      <h4>
-        {% if page.start %} Start Date: {{ page.start | date: '%-d %B %Y' }}. {% endif %}
-        {% if page.end %} End Date: {{ page.end | date: '%-d %B %Y' }}. {% endif %}
-      </h4>
-      {{ content }}
-    {% endif %}
+    {%- if review != '' %}
+      <section class="book-review" aria-labelledby="book-review">
+        <h2 id="book-review">{{ s.review }}</h2>
+        {{ content }}
+      </section>
+    {%- endif %}
+
+    {%- if page.highlights.size > 0 %}
+      <section class="book-highlights" aria-labelledby="book-highlights">
+        <h2 id="book-highlights">
+          {{ s.highlights }}
+          <span class="bookshelf-count">{{ page.highlights.size }}</span>
+        </h2>
+        {%- for quote in page.highlights %}
+          <blockquote>
+            <p>{{ quote | escape }}</p>
+          </blockquote>
+        {%- endfor %}
+      </section>
+    {%- endif %}
   </article>
-
-  {% if site.giscus and page.giscus_comments %}
-    {% include giscus.liquid %}
-  {% endif %}
 </div>
-
-<style>
-      figure {
-        float: none;
-        width: auto;
-        display: block;
-        margin-right: auto;
-        margin-left: auto;
-
-      }
-      figure  > img {
-
-           vertical-align: top;
-           display: block;
-           margin-right: 0px;
-           margin-left: 0px;
-           padding: 0px;
-
-      }
-      figure figcaption {
-
-        display: block;
-        caption-side: bottom;
-        text-align: center;
-      }
-
-      @media screen and (min-width: 600px)  {
-
-        .empty-review{
-          float: left;
-          display: block; /* in-line block; */
-          margin: 0px 0px 0px 0px;  /* adjust as needed */
-          padding: 0px 0px 0px 20px;
-         /* top right bottom left */
-          }
-
-         .empty-review-caption {
-                  caption-side: left;
-                  text-align: left;
-
-
-                  }
-
-          .empty-review-cover {
-              width:250px;
-              vertical-align: top;
-              padding-right: 40px;
-              }
-
-          figure {
-
-                float: right;
-                display: in-line block; /* in-line block; */
-                margin: 0px 0px 0px 0px;  /* adjust as needed */
-                padding: 0px 0px 0px 20px;
-               /* top right bottom left */
-              }
-
-          figure img {
-                  width:300px;
-                  vertical-align: top;
-
-                }
-
-          figure figcaption {
-                  caption-side: bottom;
-                  text-align: left;
-
-                  }
-
-          .mobile-break { display: none; }
-
-  /* =Blockquote
-  -------------------------------------------------------------- */
-  blockquote {
-
-      position: relative;
-      marign: 0px;
-      display: table;
-
-  }
-  blockquote:before, blockquote:after {
-
-   /* properties to format the block quotes /*
-
-  }
-  blockquote:before {
-      top: 0;
-      left: 0;
-
-
-  }
-  blockquote:after {
-      top: 0;
-      right: 0;
-
-  }
-</style>
