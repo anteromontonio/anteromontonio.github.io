@@ -6,6 +6,7 @@ title: Publicaciones
 description: Todas mis publicaciones agrupadas por tipo y listadas en orden cronológico inverso.
 nav: true
 nav_order: 2
+tabs: true
 ---
 {% assign hidden_preprints = 1 %} 
 
@@ -32,9 +33,23 @@ Numeritos:
 {% include bib_search.liquid %}
 
 
-<!-- _pages/publications.md -->
+<!-- the full list, and the compact reference list (see _includes/bibliography_localized.liquid) -->
+{% tabs publications %}
+
+{% tab publications Detallada %}
+
 <div class="publications">
-
 {% include bibliography_localized.liquid %}
-
 </div>
+
+{% endtab %}
+
+{% tab publications Compacta %}
+
+<div class="publications-compact">
+{% include bibliography_localized.liquid compact=true %}
+</div>
+
+{% endtab %}
+
+{% endtabs %}

@@ -18,6 +18,15 @@ bibliography:
   supp: Supp
   video: Video
   website: Website
+  compact: # the compact reference list (_layouts/bib_compact.liquid)
+    serial_comma: true # "A, B, and C"
+    number: "no."
+    preprint: preprint
+    thesis: thesis
+    theses: # by the entry's abbr
+      "Ph.D.": Ph.D. thesis
+      "M.Sc.": Master's thesis
+      "B.Sc.": Bachelor's thesis
 blog:
   navigation_title: blog
   posts_in_current_lang: Posts in English

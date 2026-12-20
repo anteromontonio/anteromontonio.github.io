@@ -475,3 +475,83 @@ footer.sticky-bottom a {
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
+
+// Compact reference list (Publications, "Compact" tab; entries from _layouts/bib_compact.liquid).
+// jekyll-scholar emits <h2 class="bibliography"> + <ol class="bibliography"> per section:
+// the grid puts each section name in a left column beside its references, with a rule
+// across both above every section. References are numbered [n] like a paper's
+// bibliography, continuously across sections, labels right-aligned as LaTeX sets them.
+.publications-compact {
+  counter-reset: reference;
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+
+  h2.bibliography,
+  ol.bibliography {
+    margin: 0;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-top: 1px solid var(--global-divider-color);
+  }
+
+  h2.bibliography {
+    grid-column: 1;
+    font-size: inherit;
+    line-height: inherit;
+    font-weight: 600;
+    text-align: left;
+    color: var(--global-text-color-light);
+  }
+
+  ol.bibliography {
+    grid-column: 2;
+    list-style: none;
+    padding-left: 0;
+  }
+
+  ol.bibliography > li {
+    counter-increment: reference;
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    margin-bottom: 0.35rem;
+
+    &::before {
+      content: "[" counter(reference) "]";
+      text-align: right;
+      padding-right: 0.6rem;
+      color: var(--global-text-color-light);
+      font-variant-numeric: tabular-nums;
+    }
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .reference {
+    overflow-wrap: anywhere; // long DOIs / arXiv ids on phones
+  }
+}
+
+@media (max-width: 767.98px) {
+  .publications-compact {
+    grid-template-columns: minmax(0, 1fr);
+
+    h2.bibliography {
+      padding-bottom: 0.25rem;
+    }
+
+    ol.bibliography {
+      grid-column: 1;
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    ol.bibliography > li {
+      grid-template-columns: 2.25rem minmax(0, 1fr);
+    }
+  }
+}

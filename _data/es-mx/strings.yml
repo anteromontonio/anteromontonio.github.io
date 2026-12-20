@@ -27,6 +27,15 @@ bibliography:
     Books: Libros
     Book Chapters: Capítulos de libros
     Conference Articles: Artículos en memorias de congresos
+  compact: # la lista compacta de referencias (_layouts/bib_compact.liquid)
+    serial_comma: false # "A, B y C"
+    number: "núm."
+    preprint: preprint
+    thesis: tesis
+    theses: # según el abbr de la entrada
+      "Ph.D.": Tesis de doctorado
+      "M.Sc.": Tesis de maestría
+      "B.Sc.": Tesis de licenciatura
 blog:
   navigation_title: blog
   posts_in_current_lang: Entradas en español

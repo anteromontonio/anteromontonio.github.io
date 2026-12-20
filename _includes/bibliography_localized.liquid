@@ -1,10 +1,20 @@
 {% comment %}
-  {% bibliography %} with its section headings translated. jekyll-scholar names the
+  The publication list with its section headings translated. jekyll-scholar names the
   sections once for every language (type_names in _config.yml); the translations live
   in _data/<lang>/strings.yml under bibliography.sections ("English name": translation).
   A language without that list gets the headings unchanged.
+
+  compact=true gives the compact reference list instead of the full one: sections only
+  (no years), sorted year descending, then authors, then title (_plugins/bibliography-ydnt.rb),
+  each entry set by _layouts/bib_compact.liquid.
 {% endcomment %}
-{%- capture bibliography_html -%}{% bibliography %}{%- endcapture -%}
+{%- capture bibliography_html -%}
+  {%- if include.compact -%}
+    {% bibliography_ydnt --group_by type --template bib_compact %}
+  {%- else -%}
+    {% bibliography %}
+  {%- endif -%}
+{%- endcapture -%}
 {%- for section in site.data[site.active_lang].strings.bibliography.sections -%}
   {%- capture section_from -%}<h2 class="bibliography">{{ section[0] }}</h2>{%- endcapture -%}
   {%- capture section_to -%}<h2 class="bibliography">{{ section[1] }}</h2>{%- endcapture -%}

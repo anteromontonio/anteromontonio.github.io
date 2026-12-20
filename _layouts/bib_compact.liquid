@@ -1,0 +1,81 @@
+---
+---
+{%- comment -%}
+  One entry of the compact reference list (Publications, "Compact" tab), set like an
+  amsplain bibliography: authors, title (linked to the DOI or the record), then the venue.
+  Rendered by {% bibliography_ydnt %} (_plugins/bibliography-ydnt.rb) through
+  _includes/bibliography_localized.liquid. The [n] labels are CSS counters
+  (_sass/_components.scss), numbered across all sections. Words come from
+  _data/<lang>/strings.yml (bibliography.compact).
+{%- endcomment -%}
+{%- assign s = site.data[site.active_lang].strings.bibliography -%}
+
+{%- comment -%} Authors: "A", "A and B", "A, B, and C" (no serial comma in Spanish) {%- endcomment -%}
+{%- assign n_authors = entry.author_array | size -%}
+{%- assign authors = '' -%}
+{%- for author in entry.author_array -%}
+  {%- assign last = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+  {%- if forloop.first -%}
+    {%- assign separator = '' -%}
+  {%- elsif forloop.last -%}
+    {%- if n_authors > 2 and s.compact.serial_comma -%}
+      {%- assign separator = ', ' -%}
+    {%- else -%}
+      {%- assign separator = ' ' -%}
+    {%- endif -%}
+    {%- assign separator = separator | append: s.last_author_prefix | append: ' ' -%}
+  {%- else -%}
+    {%- assign separator = ', ' -%}
+  {%- endif -%}
+  {%- assign authors = authors | append: separator | append: author.first | append: ' ' | append: last -%}
+{%- endfor -%}
+
+{%- comment -%} Title link: DOI, else the record's url, else an external html page {%- endcomment -%}
+{%- assign link = nil -%}
+{%- if entry.doi -%}
+  {%- assign link = 'https://doi.org/' | append: entry.doi -%}
+{%- elsif entry.url -%}
+  {%- assign link = entry.url -%}
+{%- elsif entry.html contains '://' -%}
+  {%- assign link = entry.html -%}
+{%- endif -%}
+
+{%- assign arxiv_id = entry.arxiv -%}
+{%- assign archive = entry.archiveprefix | downcase -%}
+{%- if arxiv_id == blank and archive == 'arxiv' -%}
+  {%- assign arxiv_id = entry.eprint -%}
+{%- endif -%}
+{%- assign pages = entry.pages | replace: '--', '–' | replace: '-', '–' -%}
+
+{%- comment -%} Venue: journal volume (year), no. n, pages / preprint / thesis / repository {%- endcomment -%}
+{%- capture venue -%}
+  {%- case entry.type -%}
+    {%- when 'unpublished' -%}
+      {{ s.compact.preprint }}{% if arxiv_id != blank %}, arXiv:{{ arxiv_id }}{% endif %}, {{ entry.year }}
+    {%- when 'phdthesis', 'mastersthesis', 'thesis' -%}
+      {{ s.compact.theses[entry.abbr] | default: s.compact.thesis }}, {{ entry.school }}, {{ entry.year }}
+    {%- when 'dataset', 'software' -%}
+      {{ entry.publisher }}{% if entry.version %}, version {{ entry.version }}{% endif %}, {{ entry.year }}
+    {%- else -%}
+      {%- if entry.journal -%}
+        {%- comment -%} articles carry the MathSciNet abbreviation in abbr (the venue badge) {%- endcomment -%}
+        {%- if entry.type == 'article' and entry.abbr -%}
+          {{ entry.abbr }}
+        {%- else -%}
+          {{ entry.journal }}
+        {%- endif -%}
+        {% if entry.volume %} <b>{{ entry.volume }}</b>{% endif %} ({{ entry.year }})
+        {%- if entry.number %}, {{ s.compact.number }} {{ entry.number }}{% endif -%}
+        {%- if entry.pages %}, {{ pages }}{% endif -%}
+      {%- else -%}
+        {% if entry.publisher %}{{ entry.publisher }}, {% elsif entry.howpublished %}{{ entry.howpublished }}, {% endif %}{{ entry.year }}
+      {%- endif -%}
+  {%- endcase -%}
+{%- endcapture -%}
+
+<span class="reference">
+  {{- authors }},
+  {% if link %}<a href="{{ link }}">{% endif %}<cite>{{ entry.title }}</cite>{% if link %}</a>{% endif %},
+  {{ venue | normalize_whitespace | strip -}}
+  .</span
+>
