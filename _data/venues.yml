@@ -38,6 +38,9 @@
   color: "var(--gray)"
   url: "http://132.248.9.195/ptd2019/agosto/0794572/Index.html"
 
+"Software/Data":
+  color: "var(--purple)"
+
 "Outreach":
   color: "var(--green)"
   url: "#"

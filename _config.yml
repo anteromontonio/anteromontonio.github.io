@@ -345,7 +345,9 @@ scholar:
   group_by: type, year
   # sections in this order (ascending), years newest first (descending)
   group_order: ascending, descending
-  type_order: [article, unpublished, thesis, misc]
+  type_order: [article, unpublished, dataset, thesis, misc]
+  type_aliases: { software: dataset } # one section for @Software and @Dataset
+  type_names: { dataset: Software and Data }
 
 # Display different badges withs stats for your publications
 # Customize badge behavior in _layouts/bib.liquid

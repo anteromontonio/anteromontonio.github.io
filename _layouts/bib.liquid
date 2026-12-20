@@ -179,6 +179,8 @@
       {% capture entrytype %}<em>In {{ entry.booktitle }}</em>{% endcapture %}
     {% elsif thesis contains entry.type %}
       {% capture entrytype %}<em>{{ entry.school }}</em>{% endcapture %}
+    {% elsif entry.type == 'dataset' or entry.type == 'software' %}
+      {% capture entrytype %}<em>{{ entry.publisher }}</em>{% if entry.version %}, version {{ entry.version }}{% endif %}{% endcapture %}
     {% else %}
       {% capture entrytype %}{% endcapture %}
     {% endif %}

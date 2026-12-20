@@ -234,8 +234,10 @@ a.scholar-badge-link:hover .scholar-badge {
   padding: 0 0.25rem;
   color: var(--global-card-bg-color) !important;
 
-  // the venue link fills the badge, so the whole badge is the click/touch target
-  > a {
+  // the venue link fills the badge, so the whole badge is the click/touch target;
+  // a venue without a url (venues.yml) gets a plain <div> label, coloured the same
+  > a,
+  > div {
     display: block;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -259,14 +261,21 @@ a.scholar-badge-link:hover .scholar-badge {
   }
 }
 
+// Badge purple (Software/Data in venues.yml): the theme's --purple (#9065b0) is only
+// 3.9:1 under the cream badge text, so the badge column gets a deeper one (5.0:1).
+.abbr {
+  --purple: #7a55a6;
+}
+
 // Dark theme: white text on deeper badge colours. The talk-type and venue colours
-// come from _data/talkTypes.yml / venues.yml as var(--blue|--green|--red); here those
-// are redefined for the badge column only (the page-wide palette is untouched).
-// All three are >= 4.6:1 under white and ~3.5:1 against the dark card background.
+// come from _data/talkTypes.yml / venues.yml as var(--blue|--green|--red|--purple); here
+// those are redefined for the badge column only (the page-wide palette is untouched).
+// All are >= 4.6:1 under white and ~3.5:1 against the dark card background.
 html[data-theme="dark"] .abbr {
   --blue: #407a9e;
   --green: #3a8074;
   --red: #ba544d;
+  --purple: #8a62b0;
   --gray: #6e7173; // thesis badges (venues.yml); light theme uses $nlf-gray, 5.9:1 under cream
 }
 

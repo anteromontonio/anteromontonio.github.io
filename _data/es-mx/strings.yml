@@ -21,6 +21,7 @@ bibliography:
   sections: # publication section headings (see _includes/bibliography_localized.liquid)
     Journal Articles: Artículos en revistas
     Unpublished: Preprints
+    Software and Data: Software y datos
     Theses: Tesis
     Miscellaneous: Miscelánea
     Books: Libros
