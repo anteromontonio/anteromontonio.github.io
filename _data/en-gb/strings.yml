@@ -37,6 +37,14 @@ teaching: # /teaching/ (_includes/teaching.liquid, _data/teaching.yml)
     textbook: Textbook
     seminar: Seminar exercises
     eclassroom: E-classroom (UL login)
+books: # /books/ (_layouts/book-shelf.liquid, _data/books.yml)
+  reading: Currently reading
+  upnext: Up next
+  read: Read
+  book: book
+  books: books
+  and: and
+  rating: "Rated %s out of 5"
 blog:
   navigation_title: blog
   posts_in_current_lang: Posts in English

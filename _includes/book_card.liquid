@@ -1,0 +1,34 @@
+{%- comment -%}
+  One book of _data/books.yml on the /books/ shelf. eager=true for the first row.
+{%- endcomment -%}
+{%- assign b = include.book -%}
+{%- assign s = site.data[site.active_lang].strings.books -%}
+{%- assign and_word = site.data[site.active_lang].strings.books.and -%}
+<li class="book">
+  {%- if b.url %}<a class="book-link" href="{{ b.url }}">{% else %}<div class="book-link">{% endif -%}
+  <span class="book-cover">
+    {%- if b.cover -%}
+      <img
+        src="{{ b.cover | relative_url }}"
+        alt=""
+        width="200"
+        height="300"
+        decoding="async"
+        {% unless include.eager %}
+          loading="lazy"
+        {% endunless %}
+      >
+    {%- endif -%}
+  </span>
+  <span class="book-title">{{ b.title }}</span>
+  {%- if b.url %}</a>{% else %}</div>{% endif %}
+  <span class="book-author">{{ b.authors | array_to_sentence_string: and_word }}</span>
+  {%- if b.rating %}
+    <span
+      class="book-rating"
+      style="--rating: {{ b.rating | times: 20 }}%"
+      role="img"
+      aria-label="{{ s.rating | replace: '%s', b.rating }}"
+    ></span>
+  {%- endif %}
+</li>

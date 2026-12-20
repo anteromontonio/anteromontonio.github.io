@@ -1,16 +1,19 @@
 ---
-published: false # template placeholder; see the Phase 4 plan for teaching/books
-id: dropdown
+page_id: more
 layout: page
-title: submenus
-nav: false
-nav_order: 8
-dropdown: true
+permalink: /more/
+title: Más
+nav: true
+nav_order: 6
+dropdown: true # a navbar menu of these pages (_includes/header.liquid)
 children:
-  - title: estante de livros
+  - title: Libros
     permalink: /books/
-  - title: divider
-  - title: blog
-    permalink: /blog/
-created: 2026-05-14 16:19
+    description: Lo que estoy leyendo y lo que he leído.
 ---
+
+{% for child in page.children %}
+  {%- unless child.title == 'divider' %}
+<p><a href="{{ child.permalink | relative_url }}">{{ child.title }}</a>: {{ child.description }}</p>
+  {%- endunless %}
+{%- endfor %}

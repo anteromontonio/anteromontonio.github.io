@@ -46,6 +46,14 @@ teaching: # /teaching/ (_includes/teaching.liquid, _data/teaching.yml)
     textbook: Libro de texto
     seminar: Ejercicios del seminario
     eclassroom: Aula virtual (acceso UL)
+books: # /books/ (_layouts/book-shelf.liquid, _data/books.yml)
+  reading: Leyendo ahora
+  upnext: Próximas lecturas
+  read: Leídos
+  book: libro
+  books: libros
+  and: "y"
+  rating: "Calificación: %s de 5"
 blog:
   navigation_title: blog
   posts_in_current_lang: Entradas en español

@@ -700,3 +700,135 @@ footer.sticky-bottom a {
     }
   }
 }
+
+// Bookshelf (/books/, _layouts/book-shelf.liquid) -----------------------------
+
+.bookshelf {
+  margin-top: 1.5rem;
+
+  > h2 {
+    font-size: 1.35rem;
+    margin-bottom: 0.9rem;
+  }
+}
+
+.bookshelf-year {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  margin: 1.5rem 0 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--global-divider-color);
+}
+
+.bookshelf-count {
+  color: var(--global-text-color-light);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 1.25rem 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.book {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.book-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  color: var(--global-text-color);
+  text-decoration: none;
+
+  &:hover .book-title,
+  &:focus-visible .book-title {
+    text-decoration: underline;
+  }
+
+  &:hover .book-cover {
+    box-shadow: var(--shadow-2, 0 4px 12px rgb(0 0 0 / 0.18));
+  }
+}
+
+// fixed 2:3 box: no layout shift while the lazy covers arrive
+.book-cover {
+  display: block;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 0.25rem;
+  background: var(--global-divider-color);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
+  transition: box-shadow 0.15s ease;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.book-title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.book-author {
+  margin-top: 0.15rem;
+  color: var(--global-text-color-light);
+}
+
+// five stars from one SVG used as a mask: filled up to --rating (a percentage, set
+// inline), a faint outline colour after. No calc() here: the CSS minifier mangles var() in it.
+.book-rating {
+  --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.53L12 17.49l-5.87 3.08 1.12-6.53L2.5 9.41l6.56-.95z'/%3E%3C/svg%3E");
+  display: block;
+  width: 5.25rem; // 5 stars of 1.05rem
+  height: 1.05rem;
+  margin-top: 0.3rem;
+  background: linear-gradient(
+    90deg,
+    var(--global-theme-color) var(--rating),
+    var(--border-strong) 0
+  );
+  -webkit-mask: var(--star) left / 1.05rem 1.05rem repeat-x;
+  mask: var(--star) left / 1.05rem 1.05rem repeat-x;
+}
+
+@media (max-width: 575.98px) {
+  .book-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem 0.75rem;
+  }
+
+  .book {
+    font-size: 0.8rem;
+  }
+
+  .book-rating {
+    width: 4.25rem; // 5 stars of 0.85rem
+    height: 0.85rem;
+    -webkit-mask-size: 0.85rem 0.85rem;
+    mask-size: 0.85rem 0.85rem;
+  }
+}
+
+// Collapsed (phone) navbar: the items are right-aligned, so are their submenus
+@media (max-width: 575.98px) {
+  .navbar-nav .dropdown-menu {
+    margin-left: auto;
+  }
+}

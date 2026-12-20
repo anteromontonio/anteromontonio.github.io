@@ -1,49 +1,51 @@
 ---
 layout: page
 ---
+{%- comment -%}
+  /books/: the shelf in _data/books.yml (made by bin/sync-books.rb from the vault).
+  Currently reading, up next, then the books read, by year. Covers are local WebP files,
+  lazy-loaded into fixed 2:3 boxes; each cover and title links to the book on Goodreads.
+{%- endcomment -%}
 {{ content }}
 
-{% if page.collection and page.collection.size > 0 %}
-  {% assign collection = site[page.collection] %}
-  {% if collection and collection.size > 0 %}
-    {% for item in collection reversed %}
-      {% assign current_year = item.started | date: '%Y' %}
-      {% if current_year != year %}
-        {% unless forloop.first %}
-          </ul>
-        {% endunless %}
-        <h1 id="y{{item.started | date: "%Y"}}">
-          <a href="{{ current_year | prepend: '/books/' | relative_url }}">{{ current_year }}</a>
-        </h1>
-        <ul>
-          {% assign year = current_year %}
-      {% endif %}
+{%- assign s = site.data[site.active_lang].strings.books -%}
+{%- assign shelf = site.data.books -%}
+{%- assign reading = shelf | where: 'status', 'reading' -%}
+{%- assign upnext = shelf | where: 'status', 'upnext' -%}
+{%- assign read_by_year = shelf | where: 'status', 'read' | group_by: 'year' -%}
 
-      <figure class="cover">
-        <a class="cover-link" href="{{ item.url | relative_url }}">
-          {% if item.cover %}
-            <img alt="{{ item.title }} cover" src="{{ item.cover | prepend: page.covers | relative_url }}" style="height:200px">
-          {% elsif item.olid %}
-            <img alt="{{ item.title }} cover" src="http://covers.openlibrary.org/b/olid/{{ item.olid }}-L.jpg?default=false" style="height:200px">
-          {% elsif item.isbn %}
-            <img alt="{{ item.title }} cover" src="http://covers.openlibrary.org/b/isbn/{{ item.isbn }}-L.jpg?default=false" style="height:200px">
-          {% endif %}
-          {% if item.status %}
-            {% assign statuses = 'abandoned,finished,interested,paused,queued,reading,reread' | split: ',' %}
-            {% assign status = item.status | downcase | strip %}
-            {% if statuses contains status %}
-              <figcaption class="{{ status | downcase }}">{{ status | upcase }}</figcaption>
-            {% else %}
-              <figcaption class="uncategorized">UNCATEGORIZED</figcaption>
-            {% endif %}
-          {% else %}
-            <figcaption class="uncategorized">UNCATEGORIZED</figcaption>
-          {% endif %}
-        </a>
-      </figure>
-      {% if forloop.last %}
-        </ul>
-      {% endif %}
-    {% endfor %}
-  {% endif %}
-{% endif %}
+{%- if reading.size > 0 %}
+  <section class="bookshelf" aria-labelledby="books-reading">
+    <h2 id="books-reading">{{ s.reading }}</h2>
+    <ul class="book-grid">
+      {%- for book in reading %}{% include book_card.liquid book=book eager=true %}{% endfor %}
+    </ul>
+  </section>
+{%- endif %}
+
+{%- if upnext.size > 0 %}
+  <section class="bookshelf" aria-labelledby="books-upnext">
+    <h2 id="books-upnext">{{ s.upnext }}</h2>
+    <ul class="book-grid">
+      {%- for book in upnext %}{% include book_card.liquid book=book %}{% endfor %}
+    </ul>
+  </section>
+{%- endif %}
+
+{%- if read_by_year.size > 0 %}
+  <section class="bookshelf" aria-labelledby="books-read">
+    <h2 id="books-read">{{ s.read }}</h2>
+    {%- for group in read_by_year %}
+      <h3 class="bookshelf-year" id="books-{{ group.name }}">
+        {{ group.name }}
+        <span class="bookshelf-count">
+          {{- group.size }}
+          {% if group.size == 1 %}{{ s.book }}{% else %}{{ s.books }}{% endif -%}
+        </span>
+      </h3>
+      <ul class="book-grid">
+        {%- for book in group.items %}{% include book_card.liquid book=book %}{% endfor %}
+      </ul>
+    {%- endfor %}
+  </section>
+{%- endif %}
