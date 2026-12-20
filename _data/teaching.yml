@@ -4,7 +4,8 @@
 # Sections are listed in order; each course once, newest first, with every term it was
 # taught (start/end as "YYYY-MM"). A term that has not ended by the build date is shown
 # under "Current courses", with its links. Link labels are keys of
-# teaching.links in _data/<lang>/strings.yml. Only link public pages (or the
+# teaching.links in _data/<lang>/strings.yml; a link's optional `lang` (ISO 639-1, e.g. sl)
+# is shown after its label, "Textbook (SL)". Only link public pages (or the
 # e-classroom of a current course): several course repositories are private.
 # `original` is a title in its original language `lang` (shown first, the translation after;
 # omitted when it equals the translation).
@@ -42,8 +43,7 @@ sections:
           - start: "2026-10"
             end: "2027-01"
             links:
-              - { label: lectures, url: "https://anteromontonio.github.io/MatTeh/" }
-              - { label: textbook, url: "https://anteromontonio.github.io/MatTehUcbenik/" }
+              - { label: textbook, url: "https://anteromontonio.github.io/MatTehUcbenik/", lang: sl }
               - { label: eclassroom, url: "https://ucilnica-pef.uni-lj.si/course/view.php?id=1447" }
           - { start: "2025-10", end: "2026-01" }
           - { start: "2024-10", end: "2025-01" }

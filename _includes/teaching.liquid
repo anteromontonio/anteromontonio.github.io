@@ -2,6 +2,9 @@
   The /teaching/ page body, from _data/teaching.yml (both languages).
   "Current courses": terms running at build time (start <= this month <= end), as cards
   with their links. "Teaching history": every course, by section, as a compact list.
+  Links to this site's domain go through static_href: course sites such as
+  anteromontonio.github.io/matana/ are separate sites, which polyglot would otherwise rewrite to
+  /es-mx/matana/ on the Spanish page. (static_href leaves other domains' links broken, hence the if.)
 {%- endcomment -%}
 {%- assign s = site.data[site.active_lang].strings.teaching -%}
 {%- assign teaching = site.data.teaching -%}
@@ -26,7 +29,17 @@
             {%- if term.links %}
               <div class="links">
                 {%- for link in term.links %}
-                  <a class="btn btn-sm z-depth-0" role="button" href="{{ link.url }}">{{ s.links[link.label] | default: link.label }}</a>
+                  {%- capture href -%}
+                    {%- if link.url contains site.url -%}
+                      {%- static_href -%}href="{{ link.url }}"{%- endstatic_href -%}
+                    {%- else -%}
+                      href="{{ link.url }}"
+                    {%- endif -%}
+                  {%- endcapture %}
+                  <a class="btn btn-sm z-depth-0" role="button" {{ href }}{% if link.lang %} hreflang="{{ link.lang }}"{% endif %}>
+                    {{- s.links[link.label] | default: link.label -}}
+                    {%- if link.lang %} ({{ link.lang | upcase }}){% endif -%}
+                  </a>
                 {%- endfor %}
               </div>
             {%- endif %}
@@ -75,7 +88,17 @@
                 {%- if term.end < now -%}
                   {%- for link in term.links -%}
                     {%- unless link.label == 'eclassroom' %}
-                      <a href="{{ link.url }}">{{ s.links[link.label] | default: link.label }}</a>
+                      {%- capture href -%}
+                        {%- if link.url contains site.url -%}
+                          {%- static_href -%}href="{{ link.url }}"{%- endstatic_href -%}
+                        {%- else -%}
+                          href="{{ link.url }}"
+                        {%- endif -%}
+                      {%- endcapture %}
+                      <a {{ href }}{% if link.lang %} hreflang="{{ link.lang }}"{% endif %}>
+                        {{- s.links[link.label] | default: link.label -}}
+                        {%- if link.lang %} ({{ link.lang | upcase }}){% endif -%}
+                      </a>
                     {%- endunless -%}
                   {%- endfor -%}
                 {%- endif -%}
