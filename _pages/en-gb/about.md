@@ -4,7 +4,7 @@ layout: about
 title: About
 permalink: /
 subtitle: "Groups, as men, will be known by their actions." # shown as the epigraph
-role: Mathematician · Assistant professor, University of Ljubljana
+role: Mathematician, University of Ljubljana
 
 quick_links: # labelled links under the name (see _includes/quick_links.liquid)
   - label: CV (PDF)
@@ -61,4 +61,4 @@ My research interests are around the symmetry properties of discrete objects, su
 
 In more of a personal note, I am a coffee nerd: I enjoy not only brewing and drinking delicious coffee but also learning about the process as much as I can. I have been attracted to music my entire life; this attraction has taken several shapes throughout the years: I can find my way around several instruments but I am not particularly gifted in any of them. I am also interested in music production.
 
-I also have a tendency to write and share my ideas. My [personal blog](/blog/) is hosted on this website; I would appreciate it if you had a look around.
+I also have a tendency to write and share my ideas. My [personal blog](/blog/) is hosted on this website; I would appreciate it if you had a look around. Related, I have been trying to improve my habit of reading more books, you can have a look at my [book list](/books/) if you are interested in what I have been reading lately and what I plan to read in the future. Some of the books in there have my personal review and annotated highlights.

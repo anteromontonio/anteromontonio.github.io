@@ -4,7 +4,7 @@ layout: about
 title: Acerca de
 permalink: /
 subtitle: "A los grupos, como a las personas, se les reconoce por sus acciones." # se muestra como epígrafe
-role: Matemático · Profesor asistente, Universidad de Ljubljana
+role: Matemático, Universidad de Ljubljana
 
 quick_links: # enlaces bajo el nombre (ver _includes/quick_links.liquid)
   - label: CV (PDF)
@@ -53,4 +53,4 @@ Mis intereses de investigación están alrededor de las propiedades de simetría
 
 En una nota más personal, soy un nerd del café: disfruto no solo preparar y beber café delicioso sino también aprender sobre el proceso tanto como puedo. He estado atraído por la música toda mi vida; esta atracción ha tomado varias formas a lo largo de los años: puedo desenvolverme con varios instrumentos pero no soy particularmente talentoso en ninguno de ellos. También me interesa la producción musical.
 
-También tengo la tendencia de escribir y compartir mis ideas. Mi [blog personal](/blog/) está alojado en este sitio web; agradecería que le echaras un vistazo.
+También tengo la tendencia de escribir y compartir mis ideas. Mi [blog personal](/blog/) está alojado en este sitio web; agradecería que le echaras un vistazo. Relacionado, he estado intentando mejorar mi hábito de leer más libros, puedes echar un vistazo a mi [lista de libros](/books/) si te interesa lo que he estado leyendo últimamente y lo que planeo leer en el futuro. Algunos de los libros ahí tienen mi reseña personal y anotaciones destacadas.

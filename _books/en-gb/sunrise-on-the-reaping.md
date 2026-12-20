@@ -10,9 +10,18 @@ year: '2026'
 years:
 - '2026'
 date: 2026-03-30
-rating: 4
+rating: 5
 released: '2025'
 cover: "/assets/img/book_covers/sunrise-on-the-reaping.webp"
 goodreads: https://www.goodreads.com/book/isbn/1546171460
 render_with_liquid: false
 ---
+**Potential spoilers**
+
+In my opinion, this is the best book in the series so far. It narrates the history of Haymich and his participation on the hunger games. How he became a victor and the consequences of this. The book is deeply emotional and charged of interesting passages. The story sets the ground to the original trilogy, especially with Catching Fire, the second book of the series. It brings back a lot of characters of the original trilogy and explain how their connection with the eventual rebellion started. It also shows a younger version of president Snow, and let us see very clearly how he went from the teenager presented in The Ballad of Songbirds and Snakes to the ruthless character that we met in the original series.
+
+The focus is, of course, in the main character Haymich. We get to see how the Hunger games change him and turned him into the drunk useless character that we met in The Hunger Games and nicely connects to the development of this character through out the original series.
+
+The author's writing style feels more mature and overall, I enjoyed it much better that any of the previous books. As show in the history, I read this book before The Ballad of Songbirds and Snakes despite the fact that they were published the other way around.
+
+If you are reading this book, I strongly suggest [this youtube playlist](https://youtube.com/playlist?list=PLqnguXsO-MobPj-c4LOz5YU5frxkFpK9x&si=x2HOJOTdjWiBty63) as companion material for the reading, it connects back every chapter of the book in the context of the original series.

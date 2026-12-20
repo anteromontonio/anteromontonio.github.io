@@ -16,3 +16,12 @@ cover: "/assets/img/book_covers/the-ballad-of-songbirds-and-snakes.webp"
 goodreads: https://www.goodreads.com/book/isbn/1338635174
 render_with_liquid: false
 ---
+This is a very early prequel of The Hunger Games, in this book we get to know Coriolanus Snow (Coryo) when he was 16 years old. The book shows how he got involved for the first time in the Hunger Games. I its set 64 years before the original trilogy (hence during the 10th hunger games).
+
+In this period of time we get to see how the society is still heavily impact from the recently ended war.  The hunger games exists in a very archaic version where all the focus is on the boys killing each other; not as the whole spectacle that we know they will become eventually. This is the hanging line of the whole story, how the teenager Coryo involvent in the games turn them into what we got to know in the original trilogy.
+
+To tell this story, the book goes around Coryo's personal story, from how he lost everything during the war but his ambition to turn into someone important (as we know eventually happened). This story is told alongside with his romantic relation with Lucy Gray, a girl from Disctrict twelve that eventually becomes the winner of the 10th Hunger Games with the help of Coryo.
+
+This relation shaped or maybe brought up many personality traits that we know old president snow has. From his non stop ambitious to his hatred to Katniss, who shares many traits with Lucy Gray.
+
+The book is overall enjoyable and I strongly recommend it if you are a fan of the series.
