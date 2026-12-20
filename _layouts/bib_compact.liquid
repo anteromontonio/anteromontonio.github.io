@@ -4,11 +4,21 @@
   One entry of the compact reference list (Publications, "Compact" tab), set like an
   amsplain bibliography: authors, title (linked to the DOI or the record), then the venue.
   Rendered by {% bibliography_ydnt %} (_plugins/bibliography-ydnt.rb) through
-  _includes/bibliography_localized.liquid. The [n] labels are CSS counters
-  (_sass/_components.scss), numbered across all sections. Words come from
-  _data/<lang>/strings.yml (bibliography.compact).
+  _includes/bibliography_localized.liquid. Each entry is labelled [J11], [P1], ...: a
+  letter for its section and its number counted from the oldest entry of that section
+  (`number` and `section` come from the plugin), so a label keeps naming the same paper
+  as entries are added. Words come from _data/<lang>/strings.yml (bibliography.compact).
 {%- endcomment -%}
 {%- assign s = site.data[site.active_lang].strings.bibliography -%}
+
+{%- comment -%} Label letter per section, the same in every language {%- endcomment -%}
+{%- case section -%}
+  {%- when 'article' -%}{%- assign label_letter = 'J' -%}
+  {%- when 'unpublished' -%}{%- assign label_letter = 'P' -%}
+  {%- when 'dataset' -%}{%- assign label_letter = 'S' -%}
+  {%- when 'thesis' -%}{%- assign label_letter = 'T' -%}
+  {%- else -%}{%- assign label_letter = 'M' -%}
+{%- endcase -%}
 
 {%- comment -%} Authors: "A", "A and B", "A, B, and C" (no serial comma in Spanish) {%- endcomment -%}
 {%- assign n_authors = entry.author_array | size -%}
@@ -73,6 +83,7 @@
   {%- endcase -%}
 {%- endcapture -%}
 
+<span class="reference-label">[{{ label_letter }}{{ number }}]</span>
 <span class="reference">
   {{- authors }},
   {% if link %}<a href="{{ link }}">{% endif %}<cite>{{ entry.title }}</cite>{% if link %}</a>{% endif %},

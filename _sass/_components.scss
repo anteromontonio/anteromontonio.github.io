@@ -479,10 +479,9 @@ footer.sticky-bottom a {
 // Compact reference list (Publications, "Compact" tab; entries from _layouts/bib_compact.liquid).
 // jekyll-scholar emits <h2 class="bibliography"> + <ol class="bibliography"> per section:
 // the grid puts each section name in a left column beside its references, with a rule
-// across both above every section. References are numbered [n] like a paper's
-// bibliography, continuously across sections, labels right-aligned as LaTeX sets them.
+// across both above every section. Labels ([J11], [P1], ..., from the template) are
+// right-aligned as LaTeX sets them.
 .publications-compact {
-  counter-reset: reference;
   display: grid;
   grid-template-columns: 9rem minmax(0, 1fr);
   margin-top: 1.5rem;
@@ -513,22 +512,21 @@ footer.sticky-bottom a {
   }
 
   ol.bibliography > li {
-    counter-increment: reference;
     display: grid;
-    grid-template-columns: 2.75rem minmax(0, 1fr);
+    grid-template-columns: 3.5rem minmax(0, 1fr);
     margin-bottom: 0.35rem;
-
-    &::before {
-      content: "[" counter(reference) "]";
-      text-align: right;
-      padding-right: 0.6rem;
-      color: var(--global-text-color-light);
-      font-variant-numeric: tabular-nums;
-    }
 
     &:last-child {
       margin-bottom: 0;
     }
+  }
+
+  .reference-label {
+    text-align: right;
+    padding-right: 0.6rem;
+    color: var(--global-text-color-light);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 
   .reference {
@@ -551,7 +549,7 @@ footer.sticky-bottom a {
     }
 
     ol.bibliography > li {
-      grid-template-columns: 2.25rem minmax(0, 1fr);
+      grid-template-columns: 3.25rem minmax(0, 1fr);
     }
   }
 }
