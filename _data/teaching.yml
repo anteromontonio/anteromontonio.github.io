@@ -1,0 +1,203 @@
+# Teaching, shown on /teaching/ in both languages (_pages/<lang>/teaching.md,
+# _includes/teaching.liquid). Transcribed from the CV (career_repo/CV/files/teaching.tex).
+#
+# Sections are listed in order; each course once, newest first, with every term it was
+# taught (start/end as "YYYY-MM"). A term that has not ended by the build date is shown
+# under "Current courses", with its links. Link labels are keys of
+# teaching.links in _data/<lang>/strings.yml. Only link public pages (or the
+# e-classroom of a current course): several course repositories are private.
+# `original` is a title in its original language `lang` (shown first, the translation after;
+# omitted when it equals the translation).
+
+institutions:
+  ul-pef:
+    en: Faculty of Education, University of Ljubljana
+    es: Facultad de Educación, Universidad de Ljubljana
+  ul-fmf:
+    en: Faculty of Mathematics and Physics, University of Ljubljana
+    es: Facultad de Matemáticas y Física, Universidad de Ljubljana
+  unam-fc:
+    en: Faculty of Sciences, UNAM
+    es: Facultad de Ciencias, UNAM
+  york:
+    en: Department of Mathematics and Statistics, York University
+    es: Departamento de Matemáticas y Estadística, Universidad de York
+  enes:
+    en: National School of Higher Studies (ENES), UNAM Morelia
+    es: Escuela Nacional de Estudios Superiores (ENES), UNAM Morelia
+  pccm:
+    en: Joint Graduate Programme in Mathematics UMSNH–UNAM
+    es: Posgrado Conjunto en Ciencias Matemáticas UMSNH–UNAM
+
+sections:
+  - key: lecturer
+    title:
+      en: Lecturer and course coordinator
+      es: Profesor
+    courses:
+      - title: { original: Matematične tehnologije, lang: sl, en: Mathematical technologies, es: Tecnologías matemáticas }
+        where: ul-pef
+        note: { en: "Undergraduate course, taught in Slovene.", es: "Curso de licenciatura, impartido en esloveno." }
+        terms:
+          - start: "2026-10"
+            end: "2027-01"
+            links:
+              - { label: lectures, url: "https://anteromontonio.github.io/MatTeh/" }
+              - { label: textbook, url: "https://anteromontonio.github.io/MatTehUcbenik/" }
+              - { label: eclassroom, url: "https://ucilnica-pef.uni-lj.si/course/view.php?id=1447" }
+          - { start: "2025-10", end: "2026-01" }
+          - { start: "2024-10", end: "2025-01" }
+      - title:
+          en: "Topics in discrete mathematics: permutation groups and actions on discrete structures"
+          es: "Temas selectos de matemáticas discretas: grupos de permutaciones y acciones en estructuras discretas"
+        where: ul-fmf
+        note: { en: Graduate course., es: Curso de posgrado (maestría y doctorado). }
+        terms:
+          - { start: "2024-01", end: "2024-06" }
+      - title: { en: Discrete Mathematics 2, es: Matemáticas Discretas 2 }
+        where: ul-fmf
+        note: { en: Undergraduate course for the mathematics programme., es: Curso de licenciatura en el programa de matemáticas. }
+        terms:
+          - { start: "2022-01", end: "2022-06" }
+      - title:
+          en: "Seminar of combinatorial analysis: regular polyhedra"
+          es: "Seminario de análisis combinatorio: poliedros regulares"
+        where: unam-fc
+        note: { en: Undergraduate course for the mathematics programme., es: Curso de licenciatura en el programa de matemáticas. }
+        terms:
+          - { start: "2021-03", end: "2021-08" }
+      - title: { en: Introduction to Sets and Logic, es: Introducción a conjuntos y lógica }
+        where: york
+        note: { en: Undergraduate course (MATH 1190)., es: Curso de licenciatura (MATH 1190). }
+        terms:
+          - { start: "2020-01", end: "2020-04" }
+      - title: { en: Introductory course in mathematics, es: Curso propedéutico de matemáticas }
+        where: enes
+        note: { en: Undergraduate course., es: Curso de licenciatura. }
+        terms:
+          - { start: "2015-08", end: "2015-12" }
+
+  - key: assistant
+    title:
+      en: Teaching assistant
+      es: Ayudante de profesor
+    courses:
+      - title: { original: Abstraktna algebra, lang: sl, en: Abstract algebra, es: Álgebra abstracta }
+        where: ul-pef
+        note: { en: "Undergraduate course, taught in Slovene.", es: "Curso de licenciatura, impartido en esloveno." }
+        terms:
+          - start: "2026-10"
+            end: "2027-01"
+            links:
+              - { label: eclassroom, url: "https://ucilnica-pef.uni-lj.si/course/view.php?id=1624" }
+          - { start: "2025-10", end: "2026-01" }
+          - { start: "2024-10", end: "2025-01" }
+      - title: { original: Matematična analiza, lang: sl, en: Mathematical analysis, es: Análisis matemático }
+        where: ul-pef
+        note: { en: "Undergraduate course, taught in Slovene.", es: "Curso de licenciatura, impartido en esloveno." }
+        terms:
+          - start: "2026-02"
+            end: "2026-06"
+            links:
+              - { label: seminar, url: "https://anteromontonio.github.io/matana/" }
+          - { start: "2025-02", end: "2025-06" }
+      - title: { en: Linear Algebra, es: Álgebra Lineal }
+        where: enes
+        note: { en: Undergraduate course in the Information Technologies for Sciences programme., es: Curso en la licenciatura de Tecnologías para la Información en Ciencias. }
+        terms:
+          - { start: "2019-01", end: "2019-06" }
+      - title: { en: Discrete Mathematics, es: Matemáticas Discretas }
+        where: enes
+        note: { en: Undergraduate course in the Information Technologies for Sciences programme., es: Curso en la licenciatura de Tecnologías para la Información en Ciencias. }
+        terms:
+          - { start: "2018-08", end: "2018-12" }
+          - { start: "2017-08", end: "2017-12" }
+      - title: { en: Analytic Geometry, es: Geometría Analítica }
+        where: enes
+        note: { en: Undergraduate course in the Information Technologies for Sciences programme., es: Curso en la licenciatura de Tecnologías para la Información en Ciencias. }
+        terms:
+          - { start: "2018-08", end: "2018-12" }
+          - { start: "2017-08", end: "2017-12" }
+      - title: { en: Linear Algebra, es: Álgebra Lineal }
+        where: pccm
+        note: { en: Preparatory course for the graduate programme., es: Curso propedéutico para ingreso al posgrado. }
+        terms:
+          - { start: "2018-05", end: "2018-05" }
+      - title: { en: Linear Algebra and Topics in Combinatorics, es: Álgebra lineal y temas selectos de combinatoria }
+        where: pccm
+        note: { en: Preparatory course for the graduate programme., es: Curso propedéutico para ingreso al posgrado. }
+        terms:
+          - { start: "2016-06", end: "2016-06" }
+      - title: { en: Linear Algebra and Differential Equations, es: Álgebra lineal y ecuaciones diferenciales }
+        where: enes
+        note: { en: Undergraduate course in the Geosciences programme., es: Curso en la licenciatura de Geociencias. }
+        terms:
+          - { start: "2016-01", end: "2016-06" }
+      - title: { en: Calculus, es: Cálculo }
+        where: enes
+        note: { en: Undergraduate course in the Geosciences programme., es: Curso en la licenciatura de Geociencias. }
+        terms:
+          - { start: "2016-01", end: "2016-06" }
+
+  - key: education
+    title:
+      en: Mathematical education
+      es: Educación matemática
+    courses:
+      - title: { en: Logic and Combinatorics, es: Lógica y Combinatoria }
+        where:
+          en: "Workshop “Natural methods for problem solving in mathematics”"
+          es: "Taller “Métodos naturales para la resolución de problemas en matemáticas”"
+        note: { en: Workshop for high-school teachers., es: Taller impartido a profesores de bachillerato. }
+        terms:
+          - { start: "2016-12", end: "2016-12" }
+      - title: { en: Geometry, es: Geometría }
+        where:
+          en: Update workshop for high-school teachers
+          es: Taller de actualización docente para profesores de bachillerato
+        terms:
+          - { start: "2014-08", end: "2015-01" }
+
+  - key: other
+    title:
+      en: Other
+      es: Otros
+    courses:
+      - title:
+          en: Are your polyhedra the same as my polyhedra?
+          es: ¿Son tus poliedros los mismos que mis poliedros?
+        where:
+          en: Summer school “Mathematics in Ljubljana 2024”
+          es: Escuela de verano “Mathematics in Ljubljana 2024”
+        note: { en: Minicourse., es: Minicurso. }
+        terms:
+          - { start: "2024-07", end: "2024-07" }
+      - title: { en: Combinatorics, es: Combinatoria }
+        where:
+          en: Mexican Mathematical Olympiad
+          es: Olimpiada Mexicana de Matemáticas
+        note:
+          en: Trainer of the local team that takes part in the national olympiad.
+          es: Entrenador del equipo local que participa en el concurso nacional.
+        terms:
+          - { start: "2012-01", end: "2019-12", years_only: true }
+      - title:
+          original: Teselaciones simétricas de 3-variedades planas
+          lang: es
+          en: Symmetric tessellations of flat 3-manifolds
+          es: Teselaciones simétricas de 3-variedades planas
+        where:
+          en: XIV Summer school in mathematics, CCM–UNAM
+          es: XIV Escuela de verano en matemáticas, CCM–UNAM
+        note: { en: Minicourse., es: Minicurso. }
+        terms:
+          - { start: "2014-06", end: "2014-06" }
+      - title: { en: Club de Mate, es: Club de Mate }
+        where:
+          en: Centre of Mathematical Sciences, UNAM
+          es: Centro de Ciencias Matemáticas, UNAM
+        note:
+          en: A UNAM programme that works with children under 15 to encourage their mathematical reasoning.
+          es: Programa de la UNAM que trabaja con niños menores de 15 años para fomentar su razonamiento matemático.
+        terms:
+          - { start: "2011-06", end: "2013-06" }

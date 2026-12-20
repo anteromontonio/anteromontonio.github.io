@@ -1,0 +1,89 @@
+{%- comment -%}
+  The /teaching/ page body, from _data/teaching.yml (both languages).
+  "Current courses": terms running at build time (start <= this month <= end), as cards
+  with their links. "Teaching history": every course, by section, as a compact list.
+{%- endcomment -%}
+{%- assign s = site.data[site.active_lang].strings.teaching -%}
+{%- assign teaching = site.data.teaching -%}
+{%- assign lk = site.active_lang | split: '-' | first -%}
+{%- assign now = site.time | date: '%Y-%m' -%}
+
+{%- capture current_cards -%}
+  {%- for section in teaching.sections -%}
+    {%- for course in section.courses -%}
+      {%- for term in course.terms -%}
+        {%- if term.start <= now and term.end >= now -%}
+          <article class="teaching-card">
+            <p class="teaching-meta">
+              {{ s.roles[section.key] | default: section.title[lk] }} ·
+              {% include teaching_term.liquid term=term %}
+            </p>
+            <h3 class="teaching-title">{% include teaching_course.liquid course=course part='title' %}</h3>
+            <p class="teaching-detail">
+              {%- include teaching_course.liquid course=course part='where' -%}
+              .{% if course.note %} {{ course.note[lk] }}{% endif -%}
+            </p>
+            {%- if term.links %}
+              <div class="links">
+                {%- for link in term.links %}
+                  <a class="btn btn-sm z-depth-0" role="button" href="{{ link.url }}">{{ s.links[link.label] | default: link.label }}</a>
+                {%- endfor %}
+              </div>
+            {%- endif %}
+          </article>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- assign current_cards = current_cards | strip -%}
+{%- if current_cards != '' %}
+  <section class="teaching-current" aria-labelledby="teaching-current">
+    <h2 id="teaching-current">{{ s.current }}</h2>
+    <div class="teaching-cards">{{ current_cards }}</div>
+  </section>
+{%- endif %}
+
+<section class="teaching-history" aria-labelledby="teaching-history">
+  <h2 id="teaching-history">{{ s.history }}</h2>
+  <div class="teaching-grid">
+    {%- for section in teaching.sections %}
+      <h3 class="teaching-section">{{ section.title[lk] }}</h3>
+      <ul class="teaching-list">
+        {%- for course in section.courses %}
+          <li>
+            <div class="teaching-head">
+              <span class="teaching-title">{% include teaching_course.liquid course=course part='title' %}</span>
+              <span class="teaching-terms">
+                {%- if course.terms.size == 1 -%}
+                  {%- assign only_term = course.terms | first -%}
+                  {%- include teaching_term.liquid term=only_term -%}
+                {%- else -%}
+                  {%- for term in course.terms reversed -%}
+                    {%- include teaching_term.liquid term=term short=true -%}
+                    {%- unless forloop.last %}, {% endunless -%}
+                  {%- endfor -%}
+                {%- endif -%}
+              </span>
+            </div>
+            <p class="teaching-detail">
+              {%- include teaching_course.liquid course=course part='where' -%}
+              .{% if course.note %} {{ course.note[lk] }}{% endif -%}
+              {%- comment -%} links of past terms; e-classrooms need a login and go stale {%- endcomment -%}
+              {%- for term in course.terms -%}
+                {%- if term.end < now -%}
+                  {%- for link in term.links -%}
+                    {%- unless link.label == 'eclassroom' %}
+                      <a href="{{ link.url }}">{{ s.links[link.label] | default: link.label }}</a>
+                    {%- endunless -%}
+                  {%- endfor -%}
+                {%- endif -%}
+              {%- endfor -%}
+            </p>
+          </li>
+        {%- endfor %}
+      </ul>
+    {%- endfor %}
+  </div>
+</section>

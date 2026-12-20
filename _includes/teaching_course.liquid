@@ -1,0 +1,21 @@
+{%- comment -%}
+  Parts of a course from _data/teaching.yml, in the page's language.
+  part='title': the title, with the original-language title first when there is one
+  ("Matematične tehnologije (Mathematical technologies)"); part='where': the institution
+  (a key of teaching.institutions, or a per-language text).
+{%- endcomment -%}
+{%- assign lk = site.active_lang | split: '-' | first -%}
+{%- assign c = include.course -%}
+{%- if include.part == 'title' -%}
+  {%- assign tr = c.title[lk] -%}
+  {%- if c.title.original and c.title.original != tr -%}
+    <span lang="{{ c.title.lang }}">{{ c.title.original }}</span> ({{ tr }})
+  {%- elsif c.title.original -%}
+    <span lang="{{ c.title.lang }}">{{ tr }}</span>
+  {%- else -%}
+    {{ tr }}
+  {%- endif -%}
+{%- elsif include.part == 'where' -%}
+  {%- assign inst = site.data.teaching.institutions[c.where] -%}
+  {%- if inst -%}{{ inst[lk] }}{%- else -%}{{ c.where[lk] }}{%- endif -%}
+{%- endif -%}

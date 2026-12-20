@@ -1,0 +1,24 @@
+{%- comment -%}
+  One term of _data/teaching.yml as text: "Oct 2025 – Jan 2026", "Jan–Jun 2024", "May 2018",
+  "2012–2019" (years_only), or with short=true "2025/26" / "2025".
+  Usage: {% include teaching_term.liquid term=term short=false %}
+{%- endcomment -%}
+{%- assign m = site.data[site.active_lang].strings.teaching.months -%}
+{%- assign t = include.term -%}
+{%- assign sy = t.start | slice: 0, 4 -%}
+{%- assign ey = t.end | slice: 0, 4 -%}
+{%- if include.short -%}
+  {%- if sy == ey -%}{{ sy }}{%- else -%}{{ sy }}/{{ ey | slice: 2, 2 }}{%- endif -%}
+{%- elsif t.years_only -%}
+  {{ sy }}–{{ ey }}
+{%- else -%}
+  {%- assign sm = t.start | slice: 5, 2 | plus: 0 | minus: 1 -%}
+  {%- assign em = t.end | slice: 5, 2 | plus: 0 | minus: 1 -%}
+  {%- if t.start == t.end -%}
+    {{ m[sm] }}&nbsp;{{ sy }}
+  {%- elsif sy == ey -%}
+    {{ m[sm] }}–{{ m[em] }}&nbsp;{{ sy }}
+  {%- else -%}
+    {{ m[sm] }}&nbsp;{{ sy }} – {{ m[em] }}&nbsp;{{ ey }}
+  {%- endif -%}
+{%- endif -%}

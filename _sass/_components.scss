@@ -553,3 +553,150 @@ footer.sticky-bottom a {
     }
   }
 }
+
+// Teaching (/teaching/, _includes/teaching.liquid) ----------------------------
+// Current courses as cards; the history in the same two-column grid as the
+// compact publication list (section titles on the left).
+
+.teaching-current,
+.teaching-history {
+  margin-top: 1.5rem;
+
+  > h2 {
+    font-size: 1.35rem;
+    margin-bottom: 0.9rem;
+  }
+}
+
+.teaching-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+}
+
+.teaching-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.25rem 0.75rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: var(--radius);
+  background: var(--global-card-bg-color);
+
+  .teaching-meta {
+    margin: 0 0 0.35rem;
+    color: var(--global-text-color-light);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .teaching-title {
+    font-size: 1.1rem;
+    line-height: 1.35;
+    margin: 0 0 0.4rem;
+  }
+
+  .teaching-detail {
+    margin: 0 0 0.6rem;
+  }
+
+  .links {
+    margin-top: auto; // buttons line up at the bottom of cards in a row
+  }
+
+  // same as the publication and talk buttons
+  .links a.btn {
+    color: var(--global-text-color);
+    border: 1px solid var(--border-strong);
+    padding: 0.25rem 1rem;
+
+    &:hover {
+      color: var(--global-theme-color);
+      border-color: var(--global-theme-color);
+    }
+  }
+}
+
+.teaching-detail {
+  color: var(--global-text-color-light);
+  font-size: 0.9rem;
+  line-height: 1.5;
+
+  a {
+    margin-left: 0.35rem;
+  }
+}
+
+.teaching-grid {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  font-size: 0.95rem;
+  line-height: 1.5;
+
+  .teaching-section,
+  .teaching-list {
+    margin: 0;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-top: 1px solid var(--global-divider-color);
+  }
+
+  .teaching-section {
+    grid-column: 1;
+    font-size: inherit;
+    line-height: inherit;
+    font-weight: 600;
+    color: var(--global-text-color-light);
+    padding-right: 1rem;
+  }
+
+  .teaching-list {
+    grid-column: 2;
+    list-style: none;
+    padding-left: 0;
+
+    > li + li {
+      margin-top: 0.6rem;
+    }
+  }
+
+  .teaching-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 1rem;
+  }
+
+  .teaching-title {
+    font-weight: 600;
+  }
+
+  .teaching-terms {
+    color: var(--global-text-color-light);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .teaching-detail {
+    margin: 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .teaching-grid {
+    grid-template-columns: minmax(0, 1fr);
+
+    .teaching-section {
+      padding-bottom: 0.25rem;
+    }
+
+    .teaching-list {
+      grid-column: 1;
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .teaching-head {
+      flex-direction: column; // dates always under the title, not beside short ones
+    }
+  }
+}

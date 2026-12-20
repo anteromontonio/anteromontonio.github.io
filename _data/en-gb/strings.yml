@@ -27,6 +27,16 @@ bibliography:
       "Ph.D.": Ph.D. thesis
       "M.Sc.": Master's thesis
       "B.Sc.": Bachelor's thesis
+teaching: # /teaching/ (_includes/teaching.liquid, _data/teaching.yml)
+  current: Current courses
+  history: Teaching history
+  roles: { lecturer: Lecturer, assistant: Teaching assistant }
+  months: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
+  links:
+    lectures: Lectures
+    textbook: Textbook
+    seminar: Seminar exercises
+    eclassroom: E-classroom (UL login)
 blog:
   navigation_title: blog
   posts_in_current_lang: Posts in English

@@ -36,6 +36,16 @@ bibliography:
       "Ph.D.": Tesis de doctorado
       "M.Sc.": Tesis de maestría
       "B.Sc.": Tesis de licenciatura
+teaching: # /teaching/ (_includes/teaching.liquid, _data/teaching.yml)
+  current: Cursos actuales
+  history: Historial docente
+  roles: { lecturer: Profesor, assistant: Ayudante de profesor }
+  months: [ene., feb., mar., abr., mayo, jun., jul., ago., sep., oct., nov., dic.]
+  links:
+    lectures: Clases
+    textbook: Libro de texto
+    seminar: Ejercicios del seminario
+    eclassroom: Aula virtual (acceso UL)
 blog:
   navigation_title: blog
   posts_in_current_lang: Entradas en español
