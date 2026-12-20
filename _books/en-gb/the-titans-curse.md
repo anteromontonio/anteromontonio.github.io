@@ -11,8 +11,8 @@ years:
 - '2016'
 date: 2016-02-14
 rating: 4
-released: '2013'
+released: '2007'
 cover: "/assets/img/book_covers/the-titans-curse.webp"
-goodreads: https://www.goodreads.com/book/isbn/1423190319
+goodreads: https://www.goodreads.com/book/isbn/1423101456
 render_with_liquid: false
 ---
