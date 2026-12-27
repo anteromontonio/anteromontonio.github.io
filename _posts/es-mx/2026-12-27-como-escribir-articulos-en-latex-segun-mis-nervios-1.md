@@ -24,7 +24,7 @@ Si has trabajado conmigo haciendo matemáticas, sobre todo escribiendo en LaTeX,
 Al final, esto quedó más largo de lo que esperaba, así que lo dividí en varias entradas. En esta primera voy a hablar de algunas ideas básicas sobre cómo escribir código y sobre la estructura de archivos de tu proyecto. Las entradas son estas:
 
 - [Cómo escribir artículos en LaTeX, según mis nervios 1: Código amigable y estructura de archivos](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-1/) (ya estás aquí)
-- Cómo escribir artículos en LaTeX, según mis nervios 2: Modo draft/final y notas al margen (en preparación)
+- [Cómo escribir artículos en LaTeX, según mis nervios 2: Modo draft/final y notas al margen](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-2/)
 - Cómo escribir artículos en LaTeX, según mis nervios 3: Referencias inteligentes (en preparación)
 - Cómo escribir artículos en LaTeX, según mis nervios 4: Control de versiones y LaTeXDiff (en preparación)
 - Cómo escribir artículos en LaTeX, según mis nervios 5: Scripts para automatizar tareas y empaquetar tu artículo (en preparación)
