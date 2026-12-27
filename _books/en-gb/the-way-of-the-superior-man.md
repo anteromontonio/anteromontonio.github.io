@@ -18,5 +18,12 @@ highlights:
 - It’s easy to feel disappointed by life; success is never as fulfilling as you think it is going to be.
 - A short period of time with a father who is absolutely present, full in love, undivided inside, and sure of his mission in life, will affect your children much more positively than if they spend lots of time with a father who is ambiguous in his intent and has lost touch with his deepest purpose, no matter how much he loves his children.
 - You are not a drone. You are the unbounded mystery of love. Be so, without forgetting your tasks.
+- Women are not liars, although they often seem that way to men. This is why a man must ultimately be responsible for making his own decisions, based on the deepest truth he can fathom.
+- Sexual attraction, however, is very different from having sex.
+- It is all one package. You can’t have a woman who is always logically consistent, reasonable, and on time, and who also fills your heart and flesh with energy, instantly and throughout the day, with her bodily expressed love and ecstasy.
+- Suppression is when you resist and fight against your desires, keeping them as buried and unexpressed as possible. Self-discipline is when your highest desires rule your lesser desires, not through resistance, but through loving action grounded in understanding and compassion.
+- It’s also important to know that you can receive energy from different women in entirely non-sexual ways, if you so choose.
+- You must listen to your woman more as an oracle than as an advisor.
+- Even though she may seem to want to be the center of your life, she doesn’t. She wants you to know the center of your life, however, so she can trust you.
 render_with_liquid: false
 ---
