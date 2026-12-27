@@ -216,6 +216,7 @@ exclude:
   - README.pt-br.md
   - readme_preview/
   - UPGRADING.md
+  - website.code-workspace
   - vendor
   - posts_archive
   - citations.ipynb
