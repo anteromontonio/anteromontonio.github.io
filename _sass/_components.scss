@@ -93,9 +93,79 @@ svg.icon {
 a:focus-visible,
 button:focus-visible,
 .btn:focus-visible,
-input:focus-visible {
+input:focus-visible,
+summary:focus-visible {
   outline: 2px solid var(--global-theme-color);
   outline-offset: 2px;
+}
+
+// Collapsible blocks in posts: {% details Title %} ... {% enddetails %} --------
+// A quiet box, a shade lighter than the page, so the (darker) code blocks inside
+// still stand out. No flex on the summary: it would split a title that contains
+// code or bold text into separate columns.
+
+.post-content details {
+  margin: 1.25rem 0;
+  padding: 0 1rem;
+  background-color: color-mix(in srgb, #fff 45%, var(--global-bg-color));
+  border: 1px solid color-mix(in srgb, var(--global-text-color) 12%, transparent);
+  border-radius: 0.25rem;
+
+  &[open] {
+    padding-bottom: 1rem;
+  }
+
+  > :last-child:not(summary) {
+    margin-bottom: 0;
+  }
+
+  > summary {
+    position: relative;
+    margin: 0 -1rem;
+    padding: 0.5rem 1rem 0.5rem 2.25rem;
+    font-weight: 500;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    // Chevron: points right when closed, down when open
+    &::before {
+      content: "";
+      position: absolute;
+      top: 1.05em;
+      left: 1rem;
+      width: 0.45em;
+      height: 0.45em;
+      border: solid var(--global-theme-color);
+      border-width: 0 2px 2px 0;
+      transform: rotate(-45deg);
+    }
+
+    &:hover {
+      color: var(--global-theme-color);
+    }
+  }
+
+  &[open] > summary {
+    margin-bottom: 0.25rem;
+
+    &::before {
+      transform: rotate(45deg);
+    }
+  }
+}
+
+html[data-theme="dark"] .post-content details {
+  background-color: var(--global-card-bg-color);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .post-content details > summary::before {
+    transition: transform 0.15s ease;
+  }
 }
 
 // Badges ---------------------------------------------------------------------

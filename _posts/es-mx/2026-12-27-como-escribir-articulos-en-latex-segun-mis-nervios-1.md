@@ -24,9 +24,10 @@ Si has trabajado conmigo haciendo matemáticas, sobre todo escribiendo en LaTeX,
 Al final, esto quedó más largo de lo que esperaba, así que lo dividí en varias entradas. En esta primera voy a hablar de algunas ideas básicas sobre cómo escribir código y sobre la estructura de archivos de tu proyecto. Las entradas son estas:
 
 - [Cómo escribir artículos en LaTeX, según mis nervios 1: Código amigable y estructura de archivos](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-1/) (ya estás aquí)
-- Cómo escribir artículos en LaTeX, según mis nervios 2: Paquetes útiles (en preparación)
-- Cómo escribir artículos en LaTeX, según mis nervios 3: Control de versiones y LaTeXDiff (en preparación)
-- Cómo escribir artículos en LaTeX, según mis nervios 4: Cómo armar scripts útiles (en preparación)
+- Cómo escribir artículos en LaTeX, según mis nervios 2: Modo draft/final y notas al margen (en preparación)
+- Cómo escribir artículos en LaTeX, según mis nervios 3: Referencias inteligentes (en preparación)
+- Cómo escribir artículos en LaTeX, según mis nervios 4: Control de versiones y LaTeXDiff (en preparación)
+- Cómo escribir artículos en LaTeX, según mis nervios 5: Scripts para automatizar tareas y empaquetar tu artículo (en preparación)
 
 ## Opinión 0: Escribe código amigable.
 
@@ -56,6 +57,7 @@ Esta es mi primerísima oración. Esta es otra oración que explica un poco más
 - Nunca, y repito, **nunca** uses `$$` para poner fórmulas en su propia línea; usa siempre `\[` y `\]` o el ambiente `equation`.
 - No uses `\def` para definir comandos; usa `\newcommand` o, mejor aún, `\NewDocumentCommand` (en [la documentación oficial](https://www.latex-project.org/publications/2021-JAW-TUB-tb130wright-newdoccmd.pdf) hay una comparación y una explicación de las diferencias, y en [este documento](https://texdoc.org/serve/usrguide/0), un tutorial de cómo usarlo).
 - Deja de usar `{\bf Texto en negritas}` o `{\it Texto en itálicas}`, y mejor usa `\textbf{Texto en negritas}` y `\textit{Texto en itálicas}`.
+- Carga siempre los paquetes de la AMS: [`amsmath`](https://ctan.org/pkg/amsmath) para las ecuaciones, [`amssymb`](https://ctan.org/pkg/amsfonts) para los símbolos y [`amsthm`](https://ctan.org/pkg/amsthm) para los teoremas. Agrega también [`mathtools`](https://ctan.org/pkg/mathtools), que extiende `amsmath` (y lo carga por ti).
 - Usa el paquete `booktabs` para tus tablas; quedan más chulas (aquí [la documentación](https://ctan.org/pkg/booktabs?lang=en)).
 
 ## Opinión 1: Carpetas y estructura de archivos.
@@ -76,7 +78,16 @@ Escribir un artículo en un solo archivo es un desastre, sobre todo si usas algo
 
 A veces junto las carpetas `src` e `img`, sobre todo si sé que no voy a tener muchas figuras.
 
-Ahora que ya tienes las carpetas, vamos a llenarlas. En la carpeta principal pones todo lo que está relacionado con el artículo pero no es parte de él: reportes de los réferis, cartas de presentación, referencias relevantes (no el archivo `bib`, sino los `pdf` de artículos previos sobre el tema) y cualquier otra cosa que quieras tener a la mano. La carpeta `img` se explica sola: ahí van todos los archivos que usas para producir imágenes (`tex`, `png`, `pdf`, `svg`...). De la carpeta `diff` voy a hablar después, así que vamos a concentrarnos en lo que va en `src`.
+Ahora que ya tienes las carpetas, vamos a llenarlas. En la carpeta principal pones todo lo que está relacionado con el artículo pero no es parte de él: reportes de los réferis, cartas de presentación, referencias relevantes (no el archivo `bib`, sino los `pdf` de artículos previos sobre el tema) y cualquier otra cosa que quieras tener a la mano. La carpeta `img` se explica sola: ahí van todos los archivos que usas para producir imágenes (`tex`, `png`, `pdf`, `svg`...).
+
+Si usas el paquete [`graphicx`](https://ctan.org/pkg/graphicx) para tus imágenes, puedes usar el comando `\graphicspath` para decirle a LaTeX que las busque en la carpeta `img`:
+``` latex
+\usepackage{graphicx}
+\graphicspath{ {img/} }
+```
+Así puedes escribir `\includegraphics{zetaPlot}` en lugar de `\includegraphics{img/zetaPlot}`, y si algún día le cambias el nombre a la carpeta, solo tienes que cambiar una línea. Ten en cuenta que esto solo funciona con `\includegraphics`: si tienes el código de una imagen en un archivo separado, todavía tienes que escribir la ruta completa, como en `\input{img/criticalStrip.tex}`.
+
+De la carpeta `diff` voy a hablar después, así que vamos a concentrarnos en lo que va en `src`.
 
 En pocas palabras, son todos los archivos que `riemannHypothesis.tex` va a incluir. Yo suelo tener los siguientes:
 
@@ -84,7 +95,7 @@ En pocas palabras, son todos los archivos que `riemannHypothesis.tex` va a inclu
 
 **Archivos para el preámbulo**. En principio, podrías crear tu propio `MyPaper.sty` con tu preámbulo de siempre y luego cargarlo como paquete, pero de verdad te recomiendo que no lo hagas. Lo más probable es que en algún momento mandes tu artículo a una revista, y es buena idea tener flexibilidad en lo que cargas en el preámbulo. Yo suelo dividirlo en tres partes:
 
-- Un archivo `authPkg.tex` con los paquetes que usas normalmente. Deberías mantener este archivo lo más corto posible. Sí, ya sé que es tentador cargar un montón de paquetes, pero va a ser un dolor de cabeza si la revista a la que mandas el artículo no acepta algunos de ellos.
+- Un archivo `authPkg.tex` con los paquetes que usas normalmente. Deberías mantener este archivo lo más corto posible. Sí, ya sé que es tentador cargar un montón de paquetes, pero va a ser un dolor de cabeza si la revista a la que mandas el artículo no acepta algunos de ellos. Dicho esto, yo normalmente no uso este archivo: más bien pongo su contenido directo en el archivo principal, `riemannHypothesis.tex`.
 - Un archivo `authCmd.tex` con los comandos que usas normalmente. Aquí pones todas las líneas de la forma `\newcommand{}{}` o, más bien, `\NewDocumentCommand{}{}{}`. **Recuerda: nunca debes usar** `\def` **para esto**. Si defines ambientes nuevos o personalizas tu escritura de alguna manera, este es el lugar para hacerlo.
 - Un archivo `authThm.tex` con tus ambientes de teoremas. Este es muy específico para matemáticos. Algunas revistas definen sus propios ambientes para teoremas, lemas, etc., y no son necesariamente los que ofrece el paquete `amsthm`. Por eso suelo guardar lo que yo defino en un archivo separado; así, si hace falta, basta con comentar la línea que carga ese archivo.
 

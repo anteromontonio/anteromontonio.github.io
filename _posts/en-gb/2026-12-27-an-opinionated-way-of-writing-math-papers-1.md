@@ -24,9 +24,10 @@ If you have worked with me doing mathematics, notably writing things in LaTeX, y
 In the end, this turned out to be longer than I expected, so I split it into several blog entries. In this first one, I will cover some basic ideas about writing code and the file structure of your project. The entries are here:
 
 - [An opinionated way of writing papers 1: Friendly code and file structure](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-1/) (you are here already)
-- An opinionated way of writing papers 2: Useful packages (in preparation)
-- An opinionated way of writing papers 3: Version control and LaTeXDiff (in preparation)
-- An opinionated way of writing papers 4: Building useful scripts (in preparation)
+- An opinionated way of writing papers 2: Draft/final mode and margin notes (in preparation)
+- An opinionated way of writing papers 3: Smart references (in preparation)
+- An opinionated way of writing papers 4: Version control and LaTeXDiff (in preparation)
+- An opinionated way of writing papers 5: Scripts to automate tasks and pack up your paper (in preparation)
 
 ## Opinion 0: Write friendly code.
 
@@ -56,6 +57,7 @@ This is my very first sentence. This is another sentence that explains the first
 - Never, and I repeat, **never** use `$$` for displayed mathematics; always use `\[` and `\]` or the `equation` environment.
 - Do not use `\def` to define commands; use `\newcommand` or, even better, `\NewDocumentCommand` (see [the official documentation](https://www.latex-project.org/publications/2021-JAW-TUB-tb130wright-newdoccmd.pdf) for a comparison and an explanation of the differences, and [this document](https://texdoc.org/serve/usrguide/0) for a tutorial on how to use it).
 - Stop using `{\bf Bold text}` or `{\it Italic text}`, and use `\textbf{Bold text}` and `\textit{Italic text}` instead.
+- Always load the AMS packages: [`amsmath`](https://ctan.org/pkg/amsmath) for equations, [`amssymb`](https://ctan.org/pkg/amsfonts) for symbols and [`amsthm`](https://ctan.org/pkg/amsthm) for theorems. Add [`mathtools`](https://ctan.org/pkg/mathtools) too: it extends `amsmath` (and loads it for you).
 - Use the `booktabs` package for your tables; they look prettier (see [the documentation](https://ctan.org/pkg/booktabs?lang=en)).
 
 ## Opinion 1: Folders and file structure.
@@ -76,7 +78,16 @@ Writing a paper in a single file is a disaster, particularly if you use somethin
 
 Sometimes I merge the `src` and `img` folders, especially if I know that I won't have many figures.
 
-Now that you have the folders, let's fill them up. In the main folder you put everything that is related to the paper but is not part of it: referee reports, cover letters, relevant references (not the `bib` file, but rather the `pdf` files of previous papers on the topic) and anything else that you want to have at hand. The `img` folder should be self-explanatory: every file that you use to produce images (`tex`, `png`, `pdf`, `svg`...) should go there. I will cover the `diff` folder later, so let us focus on what goes into `src`.
+Now that you have the folders, let's fill them up. In the main folder you put everything that is related to the paper but is not part of it: referee reports, cover letters, relevant references (not the `bib` file, but rather the `pdf` files of previous papers on the topic) and anything else that you want to have at hand. The `img` folder should be self-explanatory: every file that you use to produce images (`tex`, `png`, `pdf`, `svg`...) should go there.
+
+If you use the package [`graphicx`](https://ctan.org/pkg/graphicx) for your images, you can use the command `\graphicspath` to tell LaTeX to look for them in the `img` folder:
+``` latex
+\usepackage{graphicx}
+\graphicspath{ {img/} }
+```
+That way, you can write `\includegraphics{zetaPlot}` instead of `\includegraphics{img/zetaPlot}`, and if you ever rename the folder, you only need to change one line. Keep in mind that this only works with `\includegraphics`: if you have the code of an image in a separate file, you still need to write the whole path, as in `\input{img/criticalStrip.tex}`.
+
+I will cover the `diff` folder later, so let us focus on what goes into `src`.
 
 In short, these are all the files that `riemannHypothesis.tex` will include. I usually have the following:
 
@@ -84,7 +95,7 @@ In short, these are all the files that `riemannHypothesis.tex` will include. I u
 
 **Files for the preamble**. In principle, you could create your own `MyPaper.sty` with your usual preamble and then load it as a package, but I seriously advise against it. Most likely you will submit your paper to a journal at some point, and having flexibility in what you load in the preamble is a good idea. I usually split it into three parts:
 
-- A file `authPkg.tex` with the packages that you usually use. You should keep this file as short as possible. Yes, I know it is tempting to load a bunch of packages, but this will be a headache if the journal you submit to does not support some of them.
+- A file `authPkg.tex` with the packages that you usually use. You should keep this file as short as possible. Yes, I know it is tempting to load a bunch of packages, but this will be a headache if the journal you submit to does not support some of them. That said, I usually don't use this file myself: I rather put its contents directly in the main file, `riemannHypothesis.tex`.
 - A file `authCmd.tex` with the commands that you usually use. Here you put all the lines of the form `\newcommand{}{}` or, rather, `\NewDocumentCommand{}{}{}`. **Remember: you should never use** `\def` **for this purpose**. If you define new environments or personalise your writing in any way, this is the place to do it.
 - A file `authThm.tex` with your theorem environments. This one is very specific to mathematicians. Some journals define their own environments for theorems, lemmas, etc., and these are not necessarily the ones provided by the `amsthm` package. Therefore, I usually keep whatever I define in a separate file; that way, I can just comment out the line that loads that file if necessary.
 
