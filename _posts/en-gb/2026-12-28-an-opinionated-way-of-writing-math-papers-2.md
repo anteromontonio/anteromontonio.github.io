@@ -193,6 +193,9 @@ This is how everything fits in the [folder structure from the previous entry](ht
 % Notes
 \usepackage[colorinlistoftodos,loadshadowlibrary,obeyFinal]{todonotes}
 \setuptodonotes{fancyline, bordercolor=gray, shadow, size=\scriptsize}
+\makeatletter
+\providecommand\@dotsep{5} % amsart needs it for \listoftodos in older versions of LaTeX
+\makeatother
 
 \input{src/authCmd.tex} % commands
 \input{src/authThm.tex} % theorem environments

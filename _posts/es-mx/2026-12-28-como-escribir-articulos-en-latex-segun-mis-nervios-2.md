@@ -193,6 +193,9 @@ Así queda todo en la [estructura de carpetas de la entrada anterior](https://an
 % Notas
 \usepackage[colorinlistoftodos,loadshadowlibrary,obeyFinal]{todonotes}
 \setuptodonotes{fancyline, bordercolor=gray, shadow, size=\scriptsize}
+\makeatletter
+\providecommand\@dotsep{5} % amsart lo necesita para \listoftodos en versiones viejas de LaTeX
+\makeatother
 
 \input{src/authCmd.tex} % comandos
 \input{src/authThm.tex} % ambientes de teoremas
