@@ -26,7 +26,7 @@ In the end, this turned out to be longer than I expected, so I split it into sev
 
 - [An opinionated way of writing papers 1: Friendly code and file structure](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-1/)
 - [An opinionated way of writing papers 2: Draft/final mode and margin notes](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-2/) (you are here already)
-- An opinionated way of writing papers 3: Smart references (in preparation)
+- [An opinionated way of writing papers 3: Smart references](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-3/)
 - An opinionated way of writing papers 4: Version control and LaTeXDiff (in preparation)
 - An opinionated way of writing papers 5: Scripts to automate tasks and pack up your paper (in preparation)
 {% enddetails %}

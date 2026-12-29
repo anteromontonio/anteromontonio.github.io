@@ -26,7 +26,7 @@ Al final, esto quedó más largo de lo que esperaba, así que lo dividí en vari
 
 - [Cómo escribir artículos en LaTeX, según mis nervios 1: Código amigable y estructura de archivos](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-1/)
 - [Cómo escribir artículos en LaTeX, según mis nervios 2: Modo draft/final y notas al margen](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-2/) (ya estás aquí)
-- Cómo escribir artículos en LaTeX, según mis nervios 3: Referencias inteligentes (en preparación)
+- [Cómo escribir artículos en LaTeX, según mis nervios 3: Referencias inteligentes](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-3/)
 - Cómo escribir artículos en LaTeX, según mis nervios 4: Control de versiones y LaTeXDiff (en preparación)
 - Cómo escribir artículos en LaTeX, según mis nervios 5: Scripts para automatizar tareas y empaquetar tu artículo (en preparación)
 {% enddetails %}
