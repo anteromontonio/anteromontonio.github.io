@@ -27,8 +27,19 @@ In the end, this turned out to be longer than I expected, so I split it into sev
 - [An opinionated way of writing papers 1: Friendly code and file structure](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-1/)
 - [An opinionated way of writing papers 2: Draft/final mode and margin notes](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-2/)
 - [An opinionated way of writing papers 3: Smart references](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-3/) (you are here already)
-- An opinionated way of writing papers 4: Version control and LaTeXDiff (in preparation)
-- An opinionated way of writing papers 5: Scripts to automate tasks and pack up your paper (in preparation)
+- [An opinionated way of writing papers 4: Version control and LaTeXDiff](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-4/)
+- [An opinionated way of writing papers 5: Scripts to automate tasks and pack up your paper](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-5/)
+
+These are the opinions that you will find in them:
+
+- [Opinion 0: Write friendly code](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-1/#opinion-0-write-friendly-code)
+- [Opinion 1: Folders and file structure](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-1/#opinion-1-folders-and-file-structure)
+- [Opinion 2: Work on your draft as if it were the final version](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-2/#opinion-2-work-on-your-draft-as-if-it-were-the-final-version)
+- [Opinion 3: Use your margins smartly](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-2/#opinion-3-use-your-margins-smartly)
+- [Opinion 4: Use your references smartly](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-3/#opinion-4-use-your-references-smartly)
+- [Opinion 5: Use cleveref to reference things smartly](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-3/#opinion-5-use-cleveref-to-reference-things-smartly)
+- [Opinion 6: Use smart version control](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-4/#opinion-6-use-smart-version-control)
+- [Opinion 7: Let a script do the boring part](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-5/#opinion-7-let-a-script-do-the-boring-part)
 {% enddetails %}
 
 In this third entry, I will cover how to use your references smartly, with `hyperref`, BibTeX and `cleveref`.
@@ -36,7 +47,7 @@ In this third entry, I will cover how to use your references smartly, with `hype
 ## Opinion 4: Use your references smartly
 
 I hope that, if you are reading this entry, you already use the package [`hyperref`](https://ctan.org/pkg/hyperref) to make your references clickable. If you don't, please start now. It is a game changer. These days we read most things on a screen, and this package makes it much easier to navigate your paper. That said, I just have a couple of pieces of advice about how to use it:
-- **Load it at the end, or almost at the end**. The package `hyperref` redefines many commands, so it is important to load it after all the other packages. The only exception that I am aware of is [`cleveref`](https://ctan.org/pkg/cleveref), a very nice package that I will talk about later. If you use `cleveref`, load it after `hyperref`.
+- **Load it at the end, or almost at the end**. The package `hyperref` redefines many commands, so it is important to load it after all the other packages. The only exception that I am aware of is [`cleveref`](https://ctan.org/pkg/cleveref), a very nice package that I will talk about [later](#opinion-5-use-cleveref-to-reference-things-smartly). If you use `cleveref`, load it after `hyperref`.
 - **Make it pretty**. If you are preparing a paper, maybe this is not so relevant, because the journal will take care of many of the style components of the manuscript. But if your `pdf` is going to be the final form of your document (e.g. you are writing a thesis or uploading a preprint to arXiv), you might want to change the default settings of `hyperref`: in my opinion (remember, this is an opinionated guide), the default colours are very ugly. You do this with the command `\hypersetup`. I use the following settings:
 ```latex
 \usepackage{hyperref}
@@ -116,7 +127,7 @@ citestyle=numeric-comp,
 ```
 {% enddetails %}
 
-Now, I must warn you that some journals do not accept `biblatex`. For a long time, arXiv did not even process `.bib` files, but [now it does](https://info.arxiv.org/help/submit_tex.html), also if you use `biblatex`. In any case, in my experience, the workarounds are much easier once your references are in BibTeX format. I will cover this in the blog entry about packing up your paper.
+Now, I must warn you that some journals do not accept `biblatex`. For a long time, arXiv did not even process `.bib` files, but [now it does](https://info.arxiv.org/help/submit_tex.html), also if you use `biblatex`. In any case, in my experience, the workarounds are much easier once your references are in BibTeX format. I will cover this in [the blog entry about packing up your paper](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-5/).
 
 If you made it this far and you have `hyperref` and BibTeX in your workflow, I am already happy. But now I will move on to one of the main motivations for writing these blog entries: the package [`cleveref`](https://ctan.org/pkg/cleveref).
 
@@ -223,7 +234,7 @@ You will end up with a bunch of files with `_nocleveref` in their name that you 
 latexpand riemannHypothesis.tex > riemannHypothesis_full.tex
 sed -f riemannHypothesis.sed riemannHypothesis_full.tex | grep -v crefalias > riemannHypothesis_nocleveref.tex
 ```
-This way you will have a single file to submit and you will not need to worry about multiple files. In a forthcoming entry we will discuss how to automate this.
+This way you will have a single file to submit and you will not need to worry about multiple files. In [the fifth entry](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-5/), there is a script that does all this for you.
 
 Notice that this approach is non-destructive: you get new files without `cleveref`, but your original code remains the same, `cleveref` included. In my opinion, this should be the general approach all the time, not only with `poorman`: never destroy the code that you use to generate new files.
 

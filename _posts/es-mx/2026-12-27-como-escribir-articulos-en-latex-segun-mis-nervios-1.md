@@ -26,8 +26,19 @@ Al final, esto quedó más largo de lo que esperaba, así que lo dividí en vari
 - [Cómo escribir artículos en LaTeX, según mis nervios 1: Código amigable y estructura de archivos](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-1/) (ya estás aquí)
 - [Cómo escribir artículos en LaTeX, según mis nervios 2: Modo draft/final y notas al margen](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-2/)
 - [Cómo escribir artículos en LaTeX, según mis nervios 3: Referencias inteligentes](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-3/)
-- Cómo escribir artículos en LaTeX, según mis nervios 4: Control de versiones y LaTeXDiff (en preparación)
-- Cómo escribir artículos en LaTeX, según mis nervios 5: Scripts para automatizar tareas y empaquetar tu artículo (en preparación)
+- [Cómo escribir artículos en LaTeX, según mis nervios 4: Control de versiones y LaTeXDiff](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-4/)
+- [Cómo escribir artículos en LaTeX, según mis nervios 5: Scripts para automatizar tareas y empaquetar tu artículo](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-5/)
+
+Estas son las opiniones que vas a encontrar en ellas:
+
+- [Opinión 0: Escribe código amigable](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-1/#opinión-0-escribe-código-amigable)
+- [Opinión 1: Carpetas y estructura de archivos](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-1/#opinión-1-carpetas-y-estructura-de-archivos)
+- [Opinión 2: Trabaja en tu borrador como si fuera la versión final](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-2/#opinión-2-trabaja-en-tu-borrador-como-si-fuera-la-versión-final)
+- [Opinión 3: Usa tus márgenes de manera inteligente](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-2/#opinión-3-usa-tus-márgenes-de-manera-inteligente)
+- [Opinión 4: Usa tus referencias de manera inteligente](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-3/#opinión-4-usa-tus-referencias-de-manera-inteligente)
+- [Opinión 5: Usa cleveref para citar cosas de manera inteligente](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-3/#opinión-5-usa-cleveref-para-citar-cosas-de-manera-inteligente)
+- [Opinión 6: Usa el control de versiones de manera inteligente](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-4/#opinión-6-usa-el-control-de-versiones-de-manera-inteligente)
+- [Opinión 7: Deja que un script haga la parte aburrida](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-5/#opinión-7-deja-que-un-script-haga-la-parte-aburrida)
 
 ## Opinión 0: Escribe código amigable.
 
@@ -62,11 +73,11 @@ Esta es mi primerísima oración. Esta es otra oración que explica un poco más
 
 ## Opinión 1: Carpetas y estructura de archivos.
 
-Escribir un artículo en un solo archivo es un desastre, sobre todo si usas algo como Dropbox (más sobre esto después). Dividir tu código en varios archivos te da más control, y hace que sea mucho más fácil encontrar errores y hacer cambios rápidamente.
+Escribir un artículo en un solo archivo es un desastre, sobre todo si usas algo como Dropbox (más sobre esto en [mi entrada sobre git](https://anteromontonio.github.io/blog/2026/git-para-matematicos/)). Dividir tu código en varios archivos te da más control, y hace que sea mucho más fácil encontrar errores y hacer cambios rápidamente.
 
 **Elige un identificador *descriptivo* para tu artículo**. Evita usar `paper`, `paper 2` o `draftWithEdos`. Para esta entrada voy a usar `riemannHypothesis` como identificador del artículo. Así puedes identificar tu proyecto entre tus archivos, y tus coautores pueden hacer lo mismo entre los suyos.
 
-**Crea una carpeta que se llame como el identificador**. Lo ideal es que sea un repositorio de git (más sobre esto después), pero por lo menos debería ser el lugar donde encuentras todo lo relacionado con tu artículo, desde el código de LaTeX hasta los reportes de los réferis y la versión final del artículo.
+**Crea una carpeta que se llame como el identificador**. Lo ideal es que sea un repositorio de git (más sobre esto en [la cuarta entrada](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-4/)), pero por lo menos debería ser el lugar donde encuentras todo lo relacionado con tu artículo, desde el código de LaTeX hasta los reportes de los réferis y la versión final del artículo.
 
 **Crea un archivo `.tex` principal**. Este es el archivo que vas a compilar con LaTeX. Yo suelo ponerle el identificador como nombre, así que en este caso será `riemannHypothesis.tex`. Cuando lo compiles, vas a obtener `riemannHypothesis.pdf`. *Este debería ser el único archivo `.tex` en el primer nivel de la carpeta de tu proyecto*.
 
@@ -74,7 +85,7 @@ Escribir un artículo en un solo archivo es un desastre, sobre todo si usas algo
 
 - `src`: todos los demás archivos de LaTeX que vas a usar y que no son el archivo principal.
 - `img`: las figuras.
-- `diff`: los archivos de LaTeXDiff (más sobre esto después).
+- `diff`: los archivos de LaTeXDiff (más sobre esto en [la cuarta entrada](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-4/)).
 
 A veces junto las carpetas `src` e `img`, sobre todo si sé que no voy a tener muchas figuras.
 
@@ -87,7 +98,7 @@ Si usas el paquete [`graphicx`](https://ctan.org/pkg/graphicx) para tus imágene
 ```
 Así puedes escribir `\includegraphics{zetaPlot}` en lugar de `\includegraphics{img/zetaPlot}`, y si algún día le cambias el nombre a la carpeta, solo tienes que cambiar una línea. Ten en cuenta que esto solo funciona con `\includegraphics`: si tienes el código de una imagen en un archivo separado, todavía tienes que escribir la ruta completa, como en `\input{img/criticalStrip.tex}`.
 
-De la carpeta `diff` voy a hablar después, así que vamos a concentrarnos en lo que va en `src`.
+De la carpeta `diff` voy a hablar en [la cuarta entrada](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-4/), así que vamos a concentrarnos en lo que va en `src`.
 
 En pocas palabras, son todos los archivos que `riemannHypothesis.tex` va a incluir. Yo suelo tener los siguientes:
 
@@ -123,11 +134,11 @@ riemannHypothesis/
 │   ├── criticalStrip.tex
 │   └── zetaPlot.pdf
 └── diff/
-    └── %En otra entrada hablo de esto
+    └── %En la cuarta entrada hablo de esto
 ```
 
 Ahora, una reacción válida a todo esto sería "qué desmadre, eso es completamente innecesario", y hasta cierto punto estoy de acuerdo. Definitivamente no necesitas hacer todo esto, pero créeme: una vez que te acostumbras, es mucho más fácil moverte por tu artículo.
 
 Si tú (como yo) tienes un coautor que se opone a tener muchos archivos, te tengo una solución: usa `latexpand` (aquí [la documentación](https://www.ctan.org/pkg/latexpand?lang=en)). Es una herramienta de línea de comandos que toma un archivo `.tex` principal y expande todos los `\input{}` en un solo archivo. Es muy fácil de usar, y muy útil si quieres mandarle tu artículo a un coautor terco o, más importante aún, a una revista que no acepta varios archivos. Lo más probable es que ya la tengas instalada en tu sistema, y además tiene la ventaja de que quita todos los comentarios vergonzosos que tengas en tu código.
 
-Voy a terminar aquí porque quiero que esto sea corto y simple, pero en la siguiente entrada voy a hablar de algunos paquetes útiles que te van a hacer la vida más fácil.
+Voy a terminar aquí porque quiero que esto sea corto y simple, pero en [la siguiente entrada](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-2/) voy a hablar de algunos paquetes útiles que te van a hacer la vida más fácil.

@@ -27,8 +27,19 @@ In the end, this turned out to be longer than I expected, so I split it into sev
 - [An opinionated way of writing papers 1: Friendly code and file structure](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-1/)
 - [An opinionated way of writing papers 2: Draft/final mode and margin notes](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-2/) (you are here already)
 - [An opinionated way of writing papers 3: Smart references](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-3/)
-- An opinionated way of writing papers 4: Version control and LaTeXDiff (in preparation)
-- An opinionated way of writing papers 5: Scripts to automate tasks and pack up your paper (in preparation)
+- [An opinionated way of writing papers 4: Version control and LaTeXDiff](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-4/)
+- [An opinionated way of writing papers 5: Scripts to automate tasks and pack up your paper](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-5/)
+
+These are the opinions that you will find in them:
+
+- [Opinion 0: Write friendly code](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-1/#opinion-0-write-friendly-code)
+- [Opinion 1: Folders and file structure](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-1/#opinion-1-folders-and-file-structure)
+- [Opinion 2: Work on your draft as if it were the final version](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-2/#opinion-2-work-on-your-draft-as-if-it-were-the-final-version)
+- [Opinion 3: Use your margins smartly](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-2/#opinion-3-use-your-margins-smartly)
+- [Opinion 4: Use your references smartly](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-3/#opinion-4-use-your-references-smartly)
+- [Opinion 5: Use cleveref to reference things smartly](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-3/#opinion-5-use-cleveref-to-reference-things-smartly)
+- [Opinion 6: Use smart version control](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-4/#opinion-6-use-smart-version-control)
+- [Opinion 7: Let a script do the boring part](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-5/#opinion-7-let-a-script-do-the-boring-part)
 {% enddetails %}
 
 In this second entry, I will cover the `draft` and `final` modes and how to use your margins for notes.
@@ -141,7 +152,7 @@ The package `todonotes` also has a command `\missingfigure[<options>]{<text>}` t
 ```
 Be careful with this one: in `final` mode the placeholder will be hidden, but its caption will not, so make sure that you have no missing figures left before you submit your paper.
 
-I must confess that I use this package heavily, and with some personal customisation that allows my coauthors to add notes in the margins with a single command, in such a way that each author gets a different colour for their notes. If you want to check the actual setup, feel free to expand the first block below; in the second one you will find the complete preamble, split into files and ready to copy. I will end the entry here in order to keep it simple. In the next entry, I will discuss the package [`cleveref`](https://ctan.org/pkg/cleveref) and how to use your references smartly.
+I must confess that I use this package heavily, and with some personal customisation that allows my coauthors to add notes in the margins with a single command, in such a way that each author gets a different colour for their notes. If you want to check the actual setup, feel free to expand the first block below; in the second one you will find the complete preamble, split into files and ready to copy. I will end the entry here in order to keep it simple. In [the next entry](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-3/), I will discuss the package [`cleveref`](https://ctan.org/pkg/cleveref) and how to use your references smartly.
 
 {% details My usual setup for the `todonotes` package %}
 ```latex

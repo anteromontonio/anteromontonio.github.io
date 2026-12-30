@@ -27,8 +27,19 @@ Al final, esto quedó más largo de lo que esperaba, así que lo dividí en vari
 - [Cómo escribir artículos en LaTeX, según mis nervios 1: Código amigable y estructura de archivos](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-1/)
 - [Cómo escribir artículos en LaTeX, según mis nervios 2: Modo draft/final y notas al margen](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-2/)
 - [Cómo escribir artículos en LaTeX, según mis nervios 3: Referencias inteligentes](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-3/) (ya estás aquí)
-- Cómo escribir artículos en LaTeX, según mis nervios 4: Control de versiones y LaTeXDiff (en preparación)
-- Cómo escribir artículos en LaTeX, según mis nervios 5: Scripts para automatizar tareas y empaquetar tu artículo (en preparación)
+- [Cómo escribir artículos en LaTeX, según mis nervios 4: Control de versiones y LaTeXDiff](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-4/)
+- [Cómo escribir artículos en LaTeX, según mis nervios 5: Scripts para automatizar tareas y empaquetar tu artículo](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-5/)
+
+Estas son las opiniones que vas a encontrar en ellas:
+
+- [Opinión 0: Escribe código amigable](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-1/#opinión-0-escribe-código-amigable)
+- [Opinión 1: Carpetas y estructura de archivos](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-1/#opinión-1-carpetas-y-estructura-de-archivos)
+- [Opinión 2: Trabaja en tu borrador como si fuera la versión final](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-2/#opinión-2-trabaja-en-tu-borrador-como-si-fuera-la-versión-final)
+- [Opinión 3: Usa tus márgenes de manera inteligente](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-2/#opinión-3-usa-tus-márgenes-de-manera-inteligente)
+- [Opinión 4: Usa tus referencias de manera inteligente](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-3/#opinión-4-usa-tus-referencias-de-manera-inteligente)
+- [Opinión 5: Usa cleveref para citar cosas de manera inteligente](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-3/#opinión-5-usa-cleveref-para-citar-cosas-de-manera-inteligente)
+- [Opinión 6: Usa el control de versiones de manera inteligente](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-4/#opinión-6-usa-el-control-de-versiones-de-manera-inteligente)
+- [Opinión 7: Deja que un script haga la parte aburrida](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-5/#opinión-7-deja-que-un-script-haga-la-parte-aburrida)
 {% enddetails %}
 
 En esta tercera entrada voy a hablar de cómo usar tus referencias de manera inteligente, con `hyperref`, BibTeX y `cleveref`.
@@ -36,7 +47,7 @@ En esta tercera entrada voy a hablar de cómo usar tus referencias de manera int
 ## Opinión 4: Usa tus referencias de manera inteligente
 
 Espero que, si estás leyendo esta entrada, ya uses el paquete [`hyperref`](https://ctan.org/pkg/hyperref) para que se les pueda dar clic a tus referencias. Si no, porfa empieza ya: te cambia la vida. Hoy en día leemos casi todo en una pantalla, y este paquete hace que sea mucho más fácil navegar por tu artículo. Dicho esto, solo tengo un par de consejos sobre cómo usarlo:
-- **Cárgalo al final, o casi al final**. El paquete `hyperref` redefine muchos comandos, así que es importante cargarlo después de todos los demás paquetes. La única excepción que conozco es [`cleveref`](https://ctan.org/pkg/cleveref), un paquete muy chulo del que voy a hablar más adelante. Si usas `cleveref`, cárgalo después de `hyperref`.
+- **Cárgalo al final, o casi al final**. El paquete `hyperref` redefine muchos comandos, así que es importante cargarlo después de todos los demás paquetes. La única excepción que conozco es [`cleveref`](https://ctan.org/pkg/cleveref), un paquete muy chulo del que voy a hablar [más adelante](#opinión-5-usa-cleveref-para-citar-cosas-de-manera-inteligente). Si usas `cleveref`, cárgalo después de `hyperref`.
 - **Haz que se vea guapo**. Si estás preparando un artículo, a lo mejor esto no es tan relevante, porque la revista se va a encargar de casi todo el estilo del manuscrito. Pero si tu `pdf` va a ser la forma final de tu documento (por ejemplo, si estás escribiendo una tesis o vas a subir un preprint a arXiv), quizá quieras cambiar la configuración por default de `hyperref`: en mi opinión (recuerda, esta es una guía llena de opiniones), los colores por default son horribles. Esto se hace con el comando `\hypersetup`. Yo uso la siguiente configuración:
 ```latex
 \usepackage{hyperref}
@@ -116,7 +127,7 @@ citestyle=numeric-comp,
 ```
 {% enddetails %}
 
-Ahora, debo advertirte que algunas revistas no aceptan `biblatex`. Durante mucho tiempo, arXiv ni siquiera procesaba archivos `.bib`, pero [ahora ya lo hace](https://info.arxiv.org/help/submit_tex.html), también si usas `biblatex`. En cualquier caso, en mi experiencia, darle la vuelta al problema es mucho más fácil cuando tus referencias ya están en formato BibTeX. Voy a hablar de esto en la entrada sobre cómo empaquetar tu artículo.
+Ahora, debo advertirte que algunas revistas no aceptan `biblatex`. Durante mucho tiempo, arXiv ni siquiera procesaba archivos `.bib`, pero [ahora ya lo hace](https://info.arxiv.org/help/submit_tex.html), también si usas `biblatex`. En cualquier caso, en mi experiencia, darle la vuelta al problema es mucho más fácil cuando tus referencias ya están en formato BibTeX. Voy a hablar de esto en [la entrada sobre cómo empaquetar tu artículo](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-5/).
 
 Si llegaste hasta aquí y ya tienes `hyperref` y BibTeX en tu workflow, con eso me doy por bien servido. Pero ahora voy a pasar a una de las principales motivaciones para escribir estas entradas: el paquete [`cleveref`](https://ctan.org/pkg/cleveref).
 
@@ -225,7 +236,7 @@ Vas a terminar con un montón de archivos con `_nocleveref` en el nombre que pue
 latexpand riemannHypothesis.tex > riemannHypothesis_full.tex
 sed -f riemannHypothesis.sed riemannHypothesis_full.tex | grep -v crefalias > riemannHypothesis_nocleveref.tex
 ```
-Así vas a tener un solo archivo para mandar y no vas a tener que preocuparte por varios archivos. En una entrada futura voy a hablar de cómo automatizar esto.
+Así vas a tener un solo archivo para mandar y no vas a tener que preocuparte por varios archivos. En [la quinta entrada](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-5/) hay un script que hace todo esto por ti.
 
 Fíjate que este método no es destructivo: obtienes archivos nuevos sin `cleveref`, pero tu código original se queda igualito, con todo y `cleveref`. En mi opinión, así deberías trabajar siempre, no solo con `poorman`: nunca destruyas el código que usas para generar archivos nuevos.
 

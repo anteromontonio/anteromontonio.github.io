@@ -26,8 +26,19 @@ In the end, this turned out to be longer than I expected, so I split it into sev
 - [An opinionated way of writing papers 1: Friendly code and file structure](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-1/) (you are here already)
 - [An opinionated way of writing papers 2: Draft/final mode and margin notes](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-2/)
 - [An opinionated way of writing papers 3: Smart references](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-3/)
-- An opinionated way of writing papers 4: Version control and LaTeXDiff (in preparation)
-- An opinionated way of writing papers 5: Scripts to automate tasks and pack up your paper (in preparation)
+- [An opinionated way of writing papers 4: Version control and LaTeXDiff](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-4/)
+- [An opinionated way of writing papers 5: Scripts to automate tasks and pack up your paper](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-5/)
+
+These are the opinions that you will find in them:
+
+- [Opinion 0: Write friendly code](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-1/#opinion-0-write-friendly-code)
+- [Opinion 1: Folders and file structure](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-1/#opinion-1-folders-and-file-structure)
+- [Opinion 2: Work on your draft as if it were the final version](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-2/#opinion-2-work-on-your-draft-as-if-it-were-the-final-version)
+- [Opinion 3: Use your margins smartly](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-2/#opinion-3-use-your-margins-smartly)
+- [Opinion 4: Use your references smartly](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-3/#opinion-4-use-your-references-smartly)
+- [Opinion 5: Use cleveref to reference things smartly](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-3/#opinion-5-use-cleveref-to-reference-things-smartly)
+- [Opinion 6: Use smart version control](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-4/#opinion-6-use-smart-version-control)
+- [Opinion 7: Let a script do the boring part](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-5/#opinion-7-let-a-script-do-the-boring-part)
 
 ## Opinion 0: Write friendly code.
 
@@ -62,11 +73,11 @@ This is my very first sentence. This is another sentence that explains the first
 
 ## Opinion 1: Folders and file structure.
 
-Writing a paper in a single file is a disaster, particularly if you use something like Dropbox (more on that later). Splitting your code into several files gives you more control, and it makes it notably easier to find mistakes and to make changes quickly.
+Writing a paper in a single file is a disaster, particularly if you use something like Dropbox (more on that in [my entry about git](https://anteromontonio.github.io/blog/2026/git-for-mathematicians/)). Splitting your code into several files gives you more control, and it makes it notably easier to find mistakes and to make changes quickly.
 
 **Pick a *descriptive* identifier for your paper**. Avoid using `paper`, `paper 2` or `draftWithEdos`. For the purpose of this blog entry, I am going to use `riemannHypothesis` as the identifier of the paper. This way, you can identify your project among your files, and your coauthors can do the same among theirs.
 
-**Create a folder with the identifier as its name**. Ideally, this should be a git repository (more on this later), but at the very least it should be the place to find everything related to your paper, from the LaTeX code to the referee reports and the final version of the paper.
+**Create a folder with the identifier as its name**. Ideally, this should be a git repository (more on this in [the fourth entry](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-4/)), but at the very least it should be the place to find everything related to your paper, from the LaTeX code to the referee reports and the final version of the paper.
 
 **Create a main `.tex` file**. This is the file that you will compile with LaTeX. I often name it after the identifier, so in this case it will be `riemannHypothesis.tex`. When you compile it, you will get `riemannHypothesis.pdf`. *This should be the only `.tex` file at the top level of your project's folder*.
 
@@ -74,7 +85,7 @@ Writing a paper in a single file is a disaster, particularly if you use somethin
 
 - `src`: every other LaTeX file that you will use that is not the main file.
 - `img`: the figures.
-- `diff`: the LaTeXDiff files (more on this later).
+- `diff`: the LaTeXDiff files (more on this in [the fourth entry](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-4/)).
 
 Sometimes I merge the `src` and `img` folders, especially if I know that I won't have many figures.
 
@@ -87,7 +98,7 @@ If you use the package [`graphicx`](https://ctan.org/pkg/graphicx) for your imag
 ```
 That way, you can write `\includegraphics{zetaPlot}` instead of `\includegraphics{img/zetaPlot}`, and if you ever rename the folder, you only need to change one line. Keep in mind that this only works with `\includegraphics`: if you have the code of an image in a separate file, you still need to write the whole path, as in `\input{img/criticalStrip.tex}`.
 
-I will cover the `diff` folder later, so let us focus on what goes into `src`.
+I will cover the `diff` folder in [the fourth entry](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-4/), so let us focus on what goes into `src`.
 
 In short, these are all the files that `riemannHypothesis.tex` will include. I usually have the following:
 
@@ -123,11 +134,11 @@ riemannHypothesis/
 │   ├── criticalStrip.tex
 │   └── zetaPlot.pdf
 └── diff/
-    └── % More on this in another blog post
+    └── % More on this in the fourth entry
 ```
 
 Now, a fair reaction to this would be "what a mess, that is completely unnecessary", and to some extent, I agree. You definitely do not need to do all this, but believe me, once you get used to it, it is much easier to navigate your paper.
 
 If you (like me) have a coauthor who is opposed to having a lot of files, I have a solution for you: use `latexpand` (see [here](https://www.ctan.org/pkg/latexpand?lang=en)). This is a command line tool that takes a main `.tex` file and expands all the `\input{}` commands into one single file. It is very easy to use, and very useful if you want to send your paper to an unreasonable coauthor or, more importantly, to a journal that does not accept multiple files. This tool is probably already installed on your system, and it also has the advantage that it strips all the embarrassing comments that you have in your code.
 
-I will finish here because I intend to keep this short and simple, but in the next blog entry I will cover some useful packages that will make your life easier.
+I will finish here because I intend to keep this short and simple, but in [the next blog entry](https://anteromontonio.github.io/blog/2026/an-opinionated-way-of-writing-math-papers-2/) I will cover some useful packages that will make your life easier.

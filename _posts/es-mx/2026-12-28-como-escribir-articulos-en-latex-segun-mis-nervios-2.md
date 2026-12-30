@@ -27,8 +27,19 @@ Al final, esto quedó más largo de lo que esperaba, así que lo dividí en vari
 - [Cómo escribir artículos en LaTeX, según mis nervios 1: Código amigable y estructura de archivos](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-1/)
 - [Cómo escribir artículos en LaTeX, según mis nervios 2: Modo draft/final y notas al margen](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-2/) (ya estás aquí)
 - [Cómo escribir artículos en LaTeX, según mis nervios 3: Referencias inteligentes](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-3/)
-- Cómo escribir artículos en LaTeX, según mis nervios 4: Control de versiones y LaTeXDiff (en preparación)
-- Cómo escribir artículos en LaTeX, según mis nervios 5: Scripts para automatizar tareas y empaquetar tu artículo (en preparación)
+- [Cómo escribir artículos en LaTeX, según mis nervios 4: Control de versiones y LaTeXDiff](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-4/)
+- [Cómo escribir artículos en LaTeX, según mis nervios 5: Scripts para automatizar tareas y empaquetar tu artículo](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-5/)
+
+Estas son las opiniones que vas a encontrar en ellas:
+
+- [Opinión 0: Escribe código amigable](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-1/#opinión-0-escribe-código-amigable)
+- [Opinión 1: Carpetas y estructura de archivos](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-1/#opinión-1-carpetas-y-estructura-de-archivos)
+- [Opinión 2: Trabaja en tu borrador como si fuera la versión final](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-2/#opinión-2-trabaja-en-tu-borrador-como-si-fuera-la-versión-final)
+- [Opinión 3: Usa tus márgenes de manera inteligente](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-2/#opinión-3-usa-tus-márgenes-de-manera-inteligente)
+- [Opinión 4: Usa tus referencias de manera inteligente](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-3/#opinión-4-usa-tus-referencias-de-manera-inteligente)
+- [Opinión 5: Usa cleveref para citar cosas de manera inteligente](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-3/#opinión-5-usa-cleveref-para-citar-cosas-de-manera-inteligente)
+- [Opinión 6: Usa el control de versiones de manera inteligente](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-4/#opinión-6-usa-el-control-de-versiones-de-manera-inteligente)
+- [Opinión 7: Deja que un script haga la parte aburrida](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-5/#opinión-7-deja-que-un-script-haga-la-parte-aburrida)
 {% enddetails %}
 
 En esta segunda entrada voy a hablar de los modos `draft` y `final`, y de cómo usar tus márgenes para poner notas.
@@ -141,7 +152,7 @@ El paquete `todonotes` también tiene un comando `\missingfigure[<opciones>]{<te
 ```
 Ten cuidado con este comando: en modo `final` el recuadro se esconde, pero el pie de figura no, así que asegúrate de que no te falte ninguna figura antes de mandar tu artículo.
 
-Debo confesar que yo uso muchísimo este paquete, y con algunas personalizaciones que les permiten a mis coautores agregar notas al margen con un solo comando, de manera que las notas de cada autor tienen un color distinto. Si quieres ver mi configuración, expande el primer bloque de aquí abajo; en el segundo está el preámbulo completo, dividido en archivos y listo para copiar. Voy a terminar la entrada aquí para que quede simple. En la siguiente entrada voy a hablar del paquete [`cleveref`](https://ctan.org/pkg/cleveref) y de cómo usar tus referencias de manera inteligente.
+Debo confesar que yo uso muchísimo este paquete, y con algunas personalizaciones que les permiten a mis coautores agregar notas al margen con un solo comando, de manera que las notas de cada autor tienen un color distinto. Si quieres ver mi configuración, expande el primer bloque de aquí abajo; en el segundo está el preámbulo completo, dividido en archivos y listo para copiar. Voy a terminar la entrada aquí para que quede simple. En [la siguiente entrada](https://anteromontonio.github.io/blog/2026/como-escribir-articulos-en-latex-segun-mis-nervios-3/) voy a hablar del paquete [`cleveref`](https://ctan.org/pkg/cleveref) y de cómo usar tus referencias de manera inteligente.
 
 {% details Mi configuración de siempre para el paquete `todonotes` %}
 ```latex
