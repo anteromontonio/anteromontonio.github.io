@@ -142,6 +142,4 @@ and TeX ligatures break (e.g. "files" renders as "˜les").
   render fails, simplify the TikZ.
 - CI does **not** run `render-tikz` — the SVGs are committed, so GitHub only runs
   the normal Jekyll build. Regenerating is a local, commit-time step.
-- After editing, run `npx prettier --write` on any changed `.md`/`.css`/`.mjs`
-  to keep the Prettier check green (the renderer keeps figure blocks intact).
 ```
